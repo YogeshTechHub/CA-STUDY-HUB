@@ -575,7 +575,14 @@
 body.rapid-revision-active .solution {display:block;}
 body.rapid-revision-active .solution > summary {display:none;}
 body.rapid-revision-active .solution > .revision-core {display:block;}
-</style>
+.study-links{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+    .study-links a,.study-links button,#resume-study,#study-dialog button,.compare-case{font:inherit;border:1px solid var(--theory-border);border-radius:.5rem;padding:.45rem .7rem;color:var(--theory-ink);background:var(--bg-card);cursor:pointer}
+    #resume-study{position:fixed;bottom:.8rem;right:.8rem;z-index:20;box-shadow:0 2px 10px #0003} #resume-study:disabled{display:none}
+    #study-dialog{margin:auto;padding:1rem;width:min(48rem,95vw);max-height:85vh;border-radius:.65rem;background:var(--bg-card);color:var(--text-main);border:1px solid var(--theory-border)}
+    #study-dialog::backdrop{background:#0007} #study-dialog button,.compare-case{margin:.3rem}
+    #dialog-body>*{margin-block:.65rem} .case-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.case-pair section{min-width:0}
+    @media(max-width:620px){.case-pair{grid-template-columns:1fr}}
+    </style>
 <link rel="stylesheet" href="./theme-engine.css">
 </head>
 <body>
@@ -620,14 +627,18 @@ body.rapid-revision-active .solution > .revision-core {display:block;}
         <button class="exam-toggle-btn" id="exam-toggle-btn" title="Toggle Exam Day Rapid Revision Mode">
           <span>⚡</span> Exam Day Rapid Revision
         </button>
-        <button class="reset-btn" id="reset-storage-btn" title="Clear all saved notes and ticks">Reset</button>
+        <button class="reset-btn" id="restart-reading">Restart revision</button>
+        <button class="reset-btn" id="reset-storage-btn" title="Clear all saved notes and ticks">Erase all study data</button>
       </div>
     </div>
   </header>
 
   <section class="study-find" aria-label="Find a topic">
 <label>Search this chapter<input id="chapter-search" type="search" placeholder="Topic, keyword, or illustration number"></label>
-<label>Topic index<select id="topic-index"><option value="">Choose a topic</option></select></label>
+<label>Jump to topic<select id="topic-index"><option value="">Choose a topic</option></select></label>
+<div class="study-links"><a href="indas-116-recall.html">5-minute chapter recall</a><button type="button" id="star-practice">Practise starred topics</button></div>
+<button id="resume-study" type="button" disabled>Jump to last understood</button>
+<dialog id="study-dialog"><button id="close-dialog" type="button">Close</button><div id="dialog-body"></div></dialog>
 <p id="search-status" role="status"></p>
 </section>
   <main class="container" id="cards-container">
@@ -957,7 +968,7 @@ body.rapid-revision-active .solution > .revision-core {display:block;}
         <div class="header-left">
           <a href="https://www.youtube.com/watch?v=JXpKNI-WqpE&t=1952s" target="_blank" class="timestamp-link" title="Jump to YouTube at 00:32:32">⏱ 00:32:32</a>
           <span class="badge badge-illus">Illustration</span>
-          <h2 class="card-title">8. Illus 3: Data Storage Server Substitution Rights</h2>
+          <h2 class="card-title">8. Illus 3: Data storage server</h2>
         </div>
         <div class="header-actions">
           <label class="toggle-action-label">
@@ -1010,7 +1021,7 @@ body.rapid-revision-active .solution > .revision-core {display:block;}
         <div class="header-left">
           <a href="https://www.youtube.com/watch?v=JXpKNI-WqpE&t=2033s" target="_blank" class="timestamp-link" title="Jump to YouTube at 00:33:53">⏱ 00:33:53</a>
           <span class="badge badge-illus">Illustration</span>
-          <h2 class="card-title">9. Illus 4: Customized Server Analysis (Substitution Right Negated)</h2>
+          <h2 class="card-title">9. Illus 4: Customised server</h2>
         </div>
         <div class="header-actions">
           <label class="toggle-action-label">
@@ -1102,7 +1113,7 @@ body.rapid-revision-active .solution > .revision-core {display:block;}
         <div class="header-left">
           <a href="https://www.youtube.com/watch?v=JXpKNI-WqpE&t=2246s" target="_blank" class="timestamp-link" title="Jump to YouTube at 00:37:26">⏱ 00:37:26</a>
           <span class="badge badge-illus">Illustration</span>
-          <h2 class="card-title">11. Illus 5: Fiber Optic Cable Lease (Dedicated Strands)</h2>
+          <h2 class="card-title">11. Illus 5: Fibre-optic cable contract</h2>
         </div>
         <div class="header-actions">
           <label class="toggle-action-label">
@@ -1151,7 +1162,7 @@ body.rapid-revision-active .solution > .revision-core {display:block;}
         <div class="header-left">
           <a href="https://www.youtube.com/watch?v=JXpKNI-WqpE&t=2274s" target="_blank" class="timestamp-link" title="Jump to YouTube at 00:37:54">⏱ 00:37:54</a>
           <span class="badge badge-illus">Illustration</span>
-          <h2 class="card-title">12. Illus 6: Pipeline Capacity Lease (Minority Non-Distinct Capacity)</h2>
+          <h2 class="card-title">12. Illus 6: Pipeline capacity contract</h2>
         </div>
         <div class="header-actions">
           <label class="toggle-action-label">
@@ -1201,7 +1212,7 @@ body.rapid-revision-active .solution > .revision-core {display:block;}
         <div class="header-left">
           <a href="https://www.youtube.com/watch?v=JXpKNI-WqpE&t=2337s" target="_blank" class="timestamp-link" title="Jump to YouTube at 00:38:57">⏱ 00:38:57</a>
           <span class="badge badge-illus">Illustration</span>
-          <h2 class="card-title">13. Illus 7: Warehouse Space Lease (Undivided Storage)</h2>
+          <h2 class="card-title">13. Illus 7: Warehouse storage contract</h2>
         </div>
         <div class="header-actions">
           <label class="toggle-action-label">
@@ -1251,7 +1262,7 @@ body.rapid-revision-active .solution > .revision-core {display:block;}
         <div class="header-left">
           <a href="https://www.youtube.com/watch?v=JXpKNI-WqpE&t=2405s" target="_blank" class="timestamp-link" title="Jump to YouTube at 00:40:05">⏱ 00:40:05</a>
           <span class="badge badge-illus">Illustration</span>
-          <h2 class="card-title">14. Illus 8: Gas Pipeline Capacity & Control (Substantially All Capacity)</h2>
+          <h2 class="card-title">14. Illus 8: Gas pipeline contract</h2>
         </div>
         <div class="header-actions">
           <label class="toggle-action-label">
@@ -1637,7 +1648,7 @@ body.rapid-revision-active .solution > .revision-core {display:block;}
         <div class="header-left">
           <a href="https://www.youtube.com/watch?v=JXpKNI-WqpE&t=3938s" target="_blank" class="timestamp-link" title="Jump to YouTube at 01:05:38">⏱ 01:05:38</a>
           <span class="badge badge-illus">Illustration</span>
-          <h2 class="card-title">22. Illus 14: Solar Power Station Design (Predetermined Operations)</h2>
+          <h2 class="card-title">22. Illus 14: Solar power station design</h2>
         </div>
         <div class="header-actions">
           <label class="toggle-action-label">
@@ -2023,7 +2034,7 @@ body.rapid-revision-active .solution > .revision-core {display:block;}
         <div class="header-left">
           <a href="https://www.youtube.com/watch?v=JXpKNI-WqpE&t=5972s" target="_blank" class="timestamp-link" title="Jump to YouTube at 01:39:32">⏱ 01:39:32</a>
           <span class="badge badge-illus">Illustration</span>
-          <h2 class="card-title">30. Illus 19: Reassessment Triggered by Business Acquisition</h2>
+          <h2 class="card-title">30. Illus 19: Business acquisition and lease options</h2>
         </div>
         <div class="header-actions">
           <label class="toggle-action-label">
@@ -2074,7 +2085,7 @@ body.rapid-revision-active .solution > .revision-core {display:block;}
         <div class="header-left">
           <a href="https://www.youtube.com/watch?v=JXpKNI-WqpE&t=6047s" target="_blank" class="timestamp-link" title="Jump to YouTube at 01:40:47">⏱ 01:40:47</a>
           <span class="badge badge-visual">Video walkthrough</span>
-          <h2 class="card-title">31. Illus 20: Term Revision Due to Regulatory Ban / Pollution Norms</h2>
+          <h2 class="card-title">31. Illus 20: Regulatory change and the lease term</h2>
         </div>
         <div class="header-actions">
           <label class="toggle-action-label">
@@ -3536,7 +3547,7 @@ body.rapid-revision-active .solution > .revision-core {display:block;}
         <div class="header-left">
           <a href="https://www.youtube.com/watch?v=JXpKNI-WqpE&t=17216s" target="_blank" class="timestamp-link" title="Jump to YouTube at 04:46:56">⏱ 04:46:56</a>
           <span class="badge badge-visual">Video walkthrough</span>
-          <h2 class="card-title">57. Illus 32: Lease Modification - Scope Reduction (Partial Derecognition)</h2>
+          <h2 class="card-title">57. Illus 32: Surrender of leased floor space</h2>
         </div>
         <div class="header-actions">
           <label class="toggle-action-label">
@@ -3817,7 +3828,7 @@ body.rapid-revision-active .solution > .revision-core {display:block;}
         <div class="header-left">
           <a href="https://www.youtube.com/watch?v=JXpKNI-WqpE&t=20087s" target="_blank" class="timestamp-link" title="Jump to YouTube at 05:34:47">⏱ 05:34:47</a>
           <span class="badge badge-illus">Illustration</span>
-          <h2 class="card-title">62. Illus 36: Rent Reduction Period Beyond 30 June 2022 Cutoff</h2>
+          <h2 class="card-title">62. Illus 36: Rent reduction across two periods</h2>
         </div>
         <div class="header-actions">
           <label class="toggle-action-label">
@@ -4871,7 +4882,7 @@ body.rapid-revision-active .solution > .revision-core {display:block;}
         <div class="header-left">
           <a href="https://www.youtube.com/watch?v=JXpKNI-WqpE&t=31409s" target="_blank" class="timestamp-link" title="Jump to YouTube at 08:43:29">⏱ 08:43:29</a>
           <span class="badge badge-illus">Illustration</span>
-          <h2 class="card-title">84. Illus 47: Lessor Modification - Finance Lease to Operating Lease</h2>
+          <h2 class="card-title">84. Illus 47: Lessor renegotiates the remaining term</h2>
         </div>
         <div class="header-actions">
           <label class="toggle-action-label">
@@ -4921,7 +4932,7 @@ body.rapid-revision-active .solution > .revision-core {display:block;}
         <div class="header-left">
           <a href="https://www.youtube.com/watch?v=JXpKNI-WqpE&t=31525s" target="_blank" class="timestamp-link" title="Jump to YouTube at 08:45:25">⏱ 08:45:25</a>
           <span class="badge badge-illus">Illustration</span>
-          <h2 class="card-title">85. Illus 48: Lessor Finance Lease Modification Remaining Finance Lease</h2>
+          <h2 class="card-title">85. Illus 48: Lessor revises the payment schedule</h2>
         </div>
         <div class="header-actions">
           <label class="toggle-action-label">
@@ -5956,6 +5967,10 @@ ightarrow$ <strong>ZERO equity hit on Day 1</strong>, but <strong>higher future 
         }
       });
 
+      const last = completionOrder().at(-1);
+      const resume = document.getElementById('resume-study');
+      resume.disabled = !last;
+      resume.textContent = last ? 'Jump to last understood · ' + last.replace('card-', '') : 'Jump to last understood';
       const pct = totalCards > 0 ? Math.round((completedCount / totalCards) * 100) : 0;
       document.getElementById('stat-progress').textContent = `${pct}%`;
       document.getElementById('progress-bar-fill').style.width = `${pct}%`;
@@ -5989,6 +6004,8 @@ ightarrow$ <strong>ZERO equity hit on Day 1</strong>, but <strong>higher future 
         const query = document.getElementById('chapter-search').value.trim().toLowerCase();
         show = show && card.textContent.toLowerCase().includes(query);
         card.style.display = show ? 'block' : 'none';
+        const option = index.querySelector('option[value="' + id + '"]');
+        if (option) option.hidden = !show;
       });
     }
 
@@ -6001,17 +6018,31 @@ ightarrow$ <strong>ZERO equity hit on Day 1</strong>, but <strong>higher future 
       option.textContent = card.querySelector('.card-title').textContent;
       index.appendChild(option);
     });
+    function completionOrder() {
+      const done = Object.keys(studyState.completed).filter(id => studyState.completed[id] && document.getElementById(id));
+      const known = (studyState.completionOrder || []).filter(id => done.includes(id));
+      return done.filter(id => !known.includes(id)).sort((a,b) => Number(a.slice(5))-Number(b.slice(5))).concat(known);
+    }
+    function jumpTo(id) {
+      const card = document.getElementById(id);
+      if (!card) return;
+      search.value = '';
+      for (const option of index.options) option.hidden = false;
+      document.getElementById('search-status').textContent = '';
+      applyFilter('all');
+      index.value = id;
+      card.tabIndex = -1;
+      card.focus({preventScroll:true});
+      card.scrollIntoView({block:'start'});
+    }
     search.addEventListener('input', () => {
       applyFilter(currentFilter);
+      index.value = '';
       const count = [...document.querySelectorAll('#cards-container > .card')].filter(card => card.style.display !== 'none').length;
       document.getElementById('search-status').textContent = count ? count + ' topics found' : 'No matching topics. Try another keyword or filter.';
     });
     index.addEventListener('change', () => {
-      if (!index.value) return;
-      search.value = '';
-      document.getElementById('search-status').textContent = '';
-      applyFilter('all');
-      document.getElementById(index.value).scrollIntoView({behavior:'smooth',block:'start'});
+      if (index.value) jumpTo(index.value);
     });
 
     // Setup event listeners
@@ -6022,6 +6053,8 @@ ightarrow$ <strong>ZERO equity hit on Day 1</strong>, but <strong>higher future 
         if (e.target.classList.contains('mark-done-chk')) {
           const card = e.target.closest('.card');
           const id = card.dataset.id;
+          studyState.completionOrder = completionOrder().filter(key => key !== id);
+          if (e.target.checked) studyState.completionOrder.push(id);
           studyState.completed[id] = e.target.checked;
           saveState();
           updateDashboard();
@@ -6097,6 +6130,7 @@ ightarrow$ <strong>ZERO equity hit on Day 1</strong>, but <strong>higher future 
       }
       applyFilter('all');
       document.querySelectorAll('.solution').forEach(solution => solution.open = studyState.rapidMode);
+      if (/^#card-\d+$/.test(location.hash)) jumpTo(location.hash.slice(1));
       bindCardEvents();
       updateDashboard();
     });
@@ -6104,6 +6138,7 @@ ightarrow$ <strong>ZERO equity hit on Day 1</strong>, but <strong>higher future 
   <script>
     window.PAGE_ID = "indas-116";
   </script>
+  <script src="./indas-116-practice.js"></script>
   <script src="./theme-switcher.js"></script>
   <script type="module" src="./sync-engine.js"></script>
 </body>
