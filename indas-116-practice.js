@@ -101,4 +101,133 @@
     }
     show();
   };
+
+  // Floating topic index stays within reach while reading long topics.
+  const topicMenu = element('section', '');
+  topicMenu.id = 'floating-topic-menu';
+  topicMenu.setAttribute('popover', 'auto');
+  topicMenu.setAttribute('aria-labelledby', 'floating-topic-title');
+
+  const topicTrigger = button('☷', () => {
+    if (!topicMenu.matches(':popover-open')) {
+      topicSearch.value = '';
+      updateTopicResults();
+      topicList.scrollTop = 0;
+    }
+  });
+  topicTrigger.id = 'floating-topic-trigger';
+  topicTrigger.title = 'Browse topics';
+  topicTrigger.setAttribute('aria-label', 'Browse topics');
+  topicTrigger.setAttribute('popovertarget', topicMenu.id);
+
+  const topicHeading = element('h2', 'Jump to topic');
+  topicHeading.id = 'floating-topic-title';
+  const closeTopics = button('×', () => topicMenu.hidePopover());
+  closeTopics.setAttribute('aria-label', 'Close topics');
+  const topicHeader = element('div', '');
+  topicHeader.className = 'floating-topic-header';
+  topicHeader.append(topicHeading, closeTopics);
+
+  const topicSearch = element('input', '');
+  topicSearch.type = 'search';
+  topicSearch.placeholder = 'Search by topic or number';
+  topicSearch.setAttribute('aria-label', 'Search topics');
+  topicSearch.autocomplete = 'off';
+
+  const topicList = element('ul', '');
+  const noTopics = element('p', 'No matching topics.');
+  noTopics.setAttribute('role', 'status');
+  noTopics.hidden = true;
+  const topics = [...document.querySelectorAll('#topic-index option[value^="card-"]')].map(option => {
+    const row = element('li', '');
+    row.append(button(option.textContent, () => {
+      topicMenu.hidePopover();
+      jumpTo(option.value);
+    }));
+    topicList.append(row);
+    return {row, title: option.textContent.toLowerCase(), number: option.value.slice(5)};
+  });
+
+  function updateTopicResults() {
+    const query = topicSearch.value.trim().toLowerCase();
+    const number = query.match(/^(?:topic\s+)?(\d+)\.?$/)?.[1];
+    for (const topic of topics) {
+      topic.row.hidden = number ? topic.number !== number : !topic.title.includes(query);
+    }
+    noTopics.hidden = topics.some(topic => !topic.row.hidden);
+  }
+  topicSearch.addEventListener('input', () => {
+    updateTopicResults();
+    topicList.scrollTop = 0;
+  });
+  topicSearch.addEventListener('keydown', event => {
+    if (event.key === 'Enter') topicList.querySelector('li:not([hidden]) button')?.click();
+  });
+
+  const topicStyles = element('style', `
+    #floating-topic-trigger {
+      position: fixed;
+      left: max(.8rem, env(safe-area-inset-left));
+      bottom: max(.8rem, env(safe-area-inset-bottom));
+      z-index: 21;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--theory-border, #0284c7);
+      border-radius: 50%;
+      background: var(--bg-card, Canvas);
+      color: var(--theory-ink, CanvasText);
+      font: 700 24px/1 system-ui, sans-serif;
+      box-shadow: 0 2px 10px #0003;
+      cursor: pointer;
+    }
+    #floating-topic-menu {
+      position: fixed;
+      inset: auto auto max(4.25rem, calc(env(safe-area-inset-bottom) + 3.5rem)) max(.8rem, env(safe-area-inset-left));
+      margin: 0;
+      padding: .75rem;
+      width: min(25rem, calc(100vw - 2rem));
+      max-height: min(30rem, calc(100dvh - 5rem));
+      overflow: auto;
+      border: 1px solid var(--theory-border, #0284c7);
+      border-radius: .75rem;
+      background: var(--bg-card, Canvas);
+      color: var(--text-main, CanvasText);
+      box-shadow: 0 6px 24px #0003;
+    }
+    #floating-topic-menu:popover-open { display: flex; flex-direction: column; gap: .5rem; }
+    .floating-topic-header { display: flex; align-items: center; justify-content: space-between; }
+    .floating-topic-header h2 { font-size: 1rem; }
+    #floating-topic-menu input {
+      width: 100%;
+      padding: .55rem .65rem;
+      border: 1px solid var(--theory-border, #0284c7);
+      border-radius: .4rem;
+      font: inherit;
+      font-size: 1rem;
+      background: var(--bg-surface, Canvas);
+      color: inherit;
+    }
+    #floating-topic-menu ul { list-style: none; overflow: auto; min-height: 0; overscroll-behavior: contain; }
+    #floating-topic-menu li + li { border-top: 1px solid var(--border-color, #8885); }
+    #floating-topic-menu button {
+      padding: .55rem .45rem;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    #floating-topic-menu li button { width: 100%; min-height: 44px; }
+    #floating-topic-menu button:hover { background: var(--bg-surface, #8882); }
+    #floating-topic-menu button:focus-visible { outline: 2px solid var(--theory-border, #0284c7); outline-offset: -2px; }
+  `);
+  if (typeof topicMenu.showPopover === 'function') {
+    topicMenu.append(topicHeader, topicSearch, topicList, noTopics);
+    document.head.append(topicStyles);
+    document.body.append(topicTrigger, topicMenu);
+  }
 })();
