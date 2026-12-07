@@ -1,0 +1,2715 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light" data-theme="theme-paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Ethics — Schedules I &amp; II | CA Study Hub</title>
+  <link rel="stylesheet" href="./theme-engine.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script src="./theme-switcher.js" defer></script>
+  <script type="module" src="./sync-engine.js"></script>
+  <style>
+    :root {
+      --background: var(--bg-canvas);
+      --surface-container-low: var(--bg-card);
+      --surface-container: var(--bg-elevated);
+      --surface-container-high: var(--accent-soft);
+      --on-surface: var(--text-primary);
+      --on-surface-variant: var(--text-secondary);
+      --outline: var(--accent);
+      --outline-variant: var(--border);
+      --primary: var(--accent);
+      --on-primary: var(--accent-contrast);
+      --primary-container: var(--accent-soft);
+      --on-primary-container: var(--text-primary);
+      --secondary: light-dark(#2d5a4a, #9bddc4);
+      --secondary-wash: color-mix(in srgb, var(--secondary) 12%, var(--bg-card));
+      --tertiary: light-dark(#79581d, #f1ce8a);
+      --tertiary-wash: color-mix(in srgb, var(--tertiary) 12%, var(--bg-card));
+      --error: light-dark(#9b2c2c, #ffaaaa);
+      --on-error: var(--bg-canvas);
+      --error-wash: color-mix(in srgb, var(--error) 12%, var(--bg-card));
+      --data-1: var(--accent);
+      --data-2: var(--tertiary);
+      --data-3: var(--secondary);
+      --data-4: var(--accent);
+      --data-context: var(--border);
+
+      --title-brass: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --title-lede: color-mix(in srgb, var(--on-primary) 78%, var(--primary));
+      --title-subtle: color-mix(in srgb, var(--on-primary) 14%, var(--primary));
+      --title-border: color-mix(in srgb, var(--on-primary) 24%, var(--primary));
+
+      --font-headline: var(--font-current);
+      --font-body: var(--font-current);
+      --font-label: var(--font-current);
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 2. Shared Tokens */
+      --positive: var(--secondary);
+      --warning: var(--tertiary);
+      --focus: var(--accent);
+
+      /* Dashboard / Tool Type Scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .title-band { position: static; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .title-band :focus-visible {
+      outline: 2px solid var(--title-brass);
+      outline-offset: 2px;
+    }
+
+    /* Header / Navy Title Band */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    }
+
+    .title-band-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-lg);
+    }
+
+    .title-copy {
+      max-width: 760px;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--title-brass);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-primary);
+    }
+
+    .title-band .lede {
+      margin: 0;
+      color: var(--title-lede);
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+
+    .title-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn-header {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--title-border);
+      background-color: var(--title-subtle);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-header:hover {
+      background-color: var(--title-border);
+      border-color: var(--title-brass);
+    }
+
+    .btn-header.armed {
+      background-color: var(--error);
+      border-color: var(--on-error);
+      color: var(--on-error);
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.3rem + 0.7vw, 2rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .figure-delta {
+      font-size: 0.8125rem;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin: var(--space-xs) 0 0;
+    }
+
+    .figure-delta.positive {
+      color: var(--secondary);
+    }
+
+    .progress-track {
+      margin-top: var(--space-sm);
+      height: 5px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Master Part Storyline Strip (Collapsible Reference) */
+    .storyline-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .storyline-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .storyline-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .storyline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .story-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .story-head {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    .story-chain {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Primary Mode Navigation Tabs */
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: 2px solid var(--outline-variant);
+      padding-bottom: 0;
+    }
+
+    .mode-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .mode-tab:hover {
+      color: var(--primary);
+      background-color: var(--surface-container);
+    }
+
+    .mode-tab[aria-selected="true"] {
+      color: var(--primary);
+      border-bottom-color: var(--outline);
+      background-color: var(--surface-container-low);
+    }
+
+    /* Common Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-surface);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+    }
+
+    .btn-subtle {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-subtle:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-subtle.active-master {
+      background-color: var(--secondary-wash);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .btn-subtle.active-flag {
+      background-color: var(--tertiary-wash);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Controls & Filters Panel */
+    .controls-panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .part-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .part-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .part-pill:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .part-pill.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .filter-inputs-row {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+
+    .field-input:focus, .field-select:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .recall-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .toggle-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .toggle-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Schedule & Part Section Headings */
+    .part-section {
+      display: grid;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .section-head-left {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-subtitle {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .section-counter {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+
+    /* Clause Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .clause-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .clause-card.is-mastered {
+      border-top-color: var(--secondary);
+      background-color: var(--surface-container-low);
+    }
+
+    .clause-card.is-highlighted {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .clause-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .clause-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .code-stamp {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background-color: var(--primary-container);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scope-stamp {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.15rem 0.4rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background-color: transparent;
+    }
+
+    .clause-actions {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    .clause-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Memory Trigger Callout */
+    .trigger-box {
+      background-color: var(--tertiary-wash);
+      border-left: 3px solid var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    .trigger-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .trigger-box.is-hidden-recall {
+      filter: blur(5px);
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .trigger-box.is-hidden-recall.revealed {
+      filter: none;
+      user-select: text;
+    }
+
+    /* Keyword Chips */
+    .keywords-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .kw-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.12rem 0.4rem;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+    }
+
+    /* Statutory Provision Block */
+    .provision-wrap {
+      position: relative;
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+
+    .provision-text {
+      margin: 0;
+      font-size: 0.9125rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      transition: filter var(--dur-micro) var(--ease-out);
+    }
+
+    .provision-wrap.is-blurred .provision-text {
+      filter: blur(6px);
+      user-select: none;
+    }
+
+    .provision-wrap.is-blurred.revealed .provision-text {
+      filter: none;
+      user-select: text;
+    }
+
+    .reveal-btn {
+      margin-top: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px dashed var(--outline);
+      background-color: var(--background);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .reveal-btn:hover {
+      background-color: var(--primary-container);
+    }
+
+    /* Expandable Exceptions / Traps / Interlinks */
+    .details-toggle {
+      margin-top: auto;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      width: 100%;
+      justify-content: space-between;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--primary);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    .details-toggle:hover {
+      background-color: var(--surface-container);
+    }
+
+    .details-drawer {
+      margin-top: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.86rem;
+    }
+
+    .drawer-heading {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin: 0 0 2px;
+    }
+
+    .drawer-body {
+      margin: 0;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .interlink-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .interlink-btn {
+      min-height: 36px;
+      padding: 0.25rem 0.5rem;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .interlink-btn:hover {
+      background-color: var(--primary-container);
+    }
+
+    /* Flashcard Mode */
+    .flashcard-shell {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .flashcard-controls {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .flashcard-stage {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+      min-height: 340px;
+    }
+
+    .flashcard-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .flashcard-front-prompt {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+    }
+
+    .flashcard-answer-panel {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .flashcard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+
+    .flashcard-nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Interlink Matrix Tables */
+    .matrix-grid {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .table-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      overflow-x: auto;
+    }
+
+    .table-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .table-card .table-desc {
+      margin: 0 0 var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .charter-table thead th {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+
+    .charter-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    .charter-table tbody tr:hover td {
+      background-color: var(--background);
+    }
+
+    .mono-cell {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Quiz Mode */
+    .quiz-shell {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .quiz-opt.correct {
+      background-color: var(--secondary-wash);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .quiz-opt.wrong {
+      background-color: var(--error-wash);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--primary);
+      background-color: var(--background);
+      font-size: 0.9125rem;
+    }
+
+    .quiz-feedback.is-correct {
+      border-left-color: var(--secondary);
+      background-color: var(--secondary-wash);
+    }
+
+    .quiz-feedback.is-wrong {
+      border-left-color: var(--error);
+      background-color: var(--error-wash);
+    }
+
+    /* Empty State & Footer */
+    .empty-state {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      padding: var(--space-xl);
+      text-align: left;
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .source-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-lg);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 820px) {
+      .filter-inputs-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .flashcard-stage, .quiz-card {
+        padding: var(--space-md);
+      }
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="title-copy">
+        <p class="kicker">Chartered Accountants Act, 1949 &middot; Schedules I &amp; II Study Companion</p>
+        <h1>Professional Ethics — Clause &amp; Mnemonic Ledger</h1>
+        <p class="lede">All 35 misconduct clauses across the First Schedule (Parts I–IV) and Second Schedule (Parts I–III), structured with memory triggers, keywords, exceptions, interlink matrices, and active-recall drills.</p>
+      </div>
+      <div class="title-actions">
+        <button type="button" class="btn-header" id="btn-export" onclick="exportRevisionSheet()">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span>Export Revision Notes</span>
+        </button>
+        <button type="button" class="btn-header" id="btn-reset-progress" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>Reset Mastery</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- KPI Summary Row -->
+    <section class="kpi-grid" aria-label="Schedule Mastery Overview">
+      <article class="figure-card">
+        <p class="figure-label">Total Statutory Clauses</p>
+        <p class="figure-value">35</p>
+        <p class="figure-delta">7 Parts across 2 Schedules</p>
+      </article>
+      <article class="figure-card">
+        <p class="figure-label">Clauses Mastered</p>
+        <p class="figure-value" id="kpi-mastered">0 / 35</p>
+        <p class="figure-delta positive" id="kpi-mastered-pct">0% complete &middot; 0 flagged</p>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="kpi-progress-bar"></div>
+        </div>
+      </article>
+      <article class="figure-card">
+        <p class="figure-label">First Schedule</p>
+        <p class="figure-value" id="kpi-s1">0 / 19</p>
+        <p class="figure-delta">P1 (12) &middot; P2 (2) &middot; P3 (3) &middot; P4 (2)</p>
+      </article>
+      <article class="figure-card">
+        <p class="figure-label">Second Schedule</p>
+        <p class="figure-value" id="kpi-s2">0 / 16</p>
+        <p class="figure-delta">P1 (10) &middot; P2 (5) &middot; P3 (1)</p>
+      </article>
+    </section>
+
+    <!-- Rapid Recitation Storyline Reference -->
+    <section class="storyline-panel" aria-label="Rapid Memory Chains">
+      <div class="storyline-header">
+        <h2 class="storyline-title">30-Second Master Recitation Chains (All 7 Parts)</h2>
+        <button type="button" class="btn-subtle" id="btn-toggle-storyline" aria-expanded="true" onclick="toggleStoryline()">
+          <span id="storyline-btn-text">Collapse Chains</span>
+        </button>
+      </div>
+      <div class="storyline-grid" id="storyline-grid">
+        <div class="story-block">
+          <span class="story-head">First Schedule &middot; Part I (CA in Practice: 1–12)</span>
+          <p class="story-chain"><strong>1</strong> Name &rarr; <strong>2</strong> Give Share &rarr; <strong>3</strong> Take POP &rarr; <strong>4</strong> Partner &rarr; <strong>5</strong> Secure Bus. &rarr; <strong>6</strong> Solicit &rarr; <strong>7</strong> Signboard/Desig. &rarr; <strong>8</strong> Communicate &rarr; <strong>9</strong> Sec. 139–141 &rarr; <strong>10</strong> Contingent Fee &rarr; <strong>11</strong> 1+1 Bus./Occ. &rarr; <strong>12</strong> Sign FS</p>
+        </div>
+        <div class="story-block">
+          <span class="story-head">First Schedule &middot; Parts II, III &amp; IV (2 + 3 + 2)</span>
+          <p class="story-chain"><strong>P2 (Service):</strong> <strong>1</strong> Share Emoluments &middot; <strong>2</strong> Take Referral Kickback.<br><strong>P3 (General):</strong> <strong>1</strong> Fake Fellow &middot; <strong>2</strong> No Info to ICAI &middot; <strong>3</strong> False Info in Tender/Write-up.<br><strong>P4 (Other):</strong> <strong>1</strong> Jail &le; 6m &middot; <strong>2</strong> Disrepute.</p>
+        </div>
+        <div class="story-block">
+          <span class="story-head">Second Schedule &middot; Part I (CA in Practice: 1–10)</span>
+          <p class="story-chain"><strong>1</strong> Confidentiality &rarr; <strong>2</strong> Report Though Examine &rarr; <strong>3</strong> Forecast Accuracy &rarr; <strong>4</strong> Substantial Interest &rarr; <strong>5</strong> Material Fact Missing &rarr; <strong>6</strong> Misstatement Unreported &rarr; <strong>7</strong> Gross Negligence &rarr; <strong>8</strong> Insufficient Info &rarr; <strong>9</strong> Audit Departure &rarr; <strong>10</strong> Separate Client Bank A/c</p>
+        </div>
+        <div class="story-block">
+          <span class="story-head">Second Schedule &middot; Parts II &amp; III (5 + 1)</span>
+          <p class="story-chain"><strong>P2 (General):</strong> <strong>1</strong> Contravening Act/Reg/Guidelines &middot; <strong>2</strong> Employee Confidentiality &middot; <strong>3</strong> False SAF to ICAI &middot; <strong>4</strong> 4-Fraud (Embezzle) &middot; <strong>5</strong> Companies Act Post-Appt.<br><strong>P3 (Other):</strong> <strong>1</strong> Jail &gt; 6m.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Study Mode Tabs -->
+    <nav class="mode-bar" role="tablist" aria-label="Study Modes">
+      <button type="button" class="mode-tab" role="tab" id="tab-ledger" aria-selected="true" onclick="switchMode('ledger')">
+        <i data-lucide="book-open" aria-hidden="true"></i>
+        <span>Clause Ledger (35)</span>
+      </button>
+      <button type="button" class="mode-tab" role="tab" id="tab-flashcards" aria-selected="false" onclick="switchMode('flashcards')">
+        <i data-lucide="layers" aria-hidden="true"></i>
+        <span>Flashcard Recall</span>
+      </button>
+      <button type="button" class="mode-tab" role="tab" id="tab-matrix" aria-selected="false" onclick="switchMode('matrix')">
+        <i data-lucide="git-compare" aria-hidden="true"></i>
+        <span>Interlink &amp; Trap Matrix</span>
+      </button>
+      <button type="button" class="mode-tab" role="tab" id="tab-quiz" aria-selected="false" onclick="switchMode('quiz')">
+        <i data-lucide="check-square" aria-hidden="true"></i>
+        <span>Scenario Quiz</span>
+      </button>
+    </nav>
+
+    <!-- MODE 1: CLAUSE LEDGER -->
+    <section id="panel-ledger" aria-labelledby="tab-ledger">
+      <div class="controls-panel">
+        <div class="part-pills-row" id="part-filter-pills" role="group" aria-label="Filter by Schedule and Part"></div>
+
+        <div class="filter-inputs-row">
+          <div class="field-group">
+            <label for="search-input" class="field-label">Search clauses, memory triggers, keywords, or sections</label>
+            <input type="search" id="search-input" class="field-input" placeholder="e.g. 139, confidentiality, Regulation 48, partner, forecast…" oninput="onSearchChange(this.value)">
+          </div>
+
+          <div class="field-group">
+            <label for="status-filter" class="field-label">Mastery status</label>
+            <select id="status-filter" class="field-select" onchange="onStatusFilterChange(this.value)">
+              <option value="all">All Clauses (35)</option>
+              <option value="unmastered">Needs Memorization</option>
+              <option value="mastered">Mastered Only</option>
+              <option value="flagged">Flagged for Revision</option>
+            </select>
+          </div>
+
+          <div class="recall-toggles">
+            <button type="button" class="toggle-btn" id="btn-blur-provision" aria-pressed="false" onclick="toggleBlurProvision()">
+              <i data-lucide="eye-off" aria-hidden="true"></i>
+              <span>Blur Provisions (Self-Test)</span>
+            </button>
+            <button type="button" class="toggle-btn" id="btn-blur-trigger" aria-pressed="false" onclick="toggleBlurTrigger()">
+              <i data-lucide="shield" aria-hidden="true"></i>
+              <span>Hide Triggers Too</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ledger-container" style="margin-top: var(--space-lg);"></div>
+    </section>
+
+    <!-- MODE 2: FLASHCARD RECALL -->
+    <section id="panel-flashcards" class="hidden" aria-labelledby="tab-flashcards">
+      <div class="flashcard-shell">
+        <div class="flashcard-controls">
+          <div class="field-group">
+            <label for="fc-deck-select" class="field-label">Flashcard Deck Scope</label>
+            <select id="fc-deck-select" class="field-select" onchange="rebuildFlashcardDeck()">
+              <option value="all">All 35 Clauses (Schedules I &amp; II)</option>
+              <option value="S1">First Schedule Only (19 Clauses)</option>
+              <option value="S2">Second Schedule Only (16 Clauses)</option>
+              <option value="S1-P1">S1 &middot; Part I — CA in Practice (12)</option>
+              <option value="S2-P1">S2 &middot; Part I — CA in Practice (10)</option>
+              <option value="unmastered">Unmastered Clauses Only</option>
+              <option value="flagged">Flagged Clauses Only</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="fc-prompt-dir" class="field-label">Recall Direction</label>
+            <select id="fc-prompt-dir" class="field-select" onchange="renderFlashcard()">
+              <option value="code-to-rule">Clause Code &rarr; Recall Provision</option>
+              <option value="rule-to-code">Provision &rarr; Recall Exact Schedule, Part &amp; Clause</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <span class="field-label">Deck Actions</span>
+            <button type="button" class="btn btn-secondary" onclick="shuffleFlashcards()">
+              <i data-lucide="shuffle" aria-hidden="true"></i>
+              <span>Shuffle Deck</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="flashcard-stage-wrap"></div>
+      </div>
+    </section>
+
+    <!-- MODE 3: INTERLINK & TRAP MATRIX -->
+    <section id="panel-matrix" class="hidden" aria-labelledby="tab-matrix">
+      <div class="matrix-grid">
+        <article class="table-card">
+          <h3>01 &middot; Practice, Signing &amp; Examination — Using Member&rsquo;s Name</h3>
+          <p class="table-desc">Three clauses often confused in exam case studies: distinguish who may practice, who may sign financial statements, and who may perform the examination.</p>
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>Citation</th>
+                <th>Prohibited Act</th>
+                <th>Permitted Exceptions</th>
+                <th>Key Exam Trap</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono-cell">S1 &middot; P1 &middot; C1</td>
+                <td>Allowing any person to <strong>practice</strong> in his name as a CA</td>
+                <td>CA in practice who is his <strong>Partner OR Employee</strong></td>
+                <td>CA Pant letting newly qualified CA Sant practice independently using firm clients without salary/partnership &rarr; Guilty.</td>
+              </tr>
+              <tr>
+                <td class="mono-cell">S1 &middot; P1 &middot; C12</td>
+                <td>Allowing non-partner to <strong>sign</strong> Balance Sheet, P&amp;L, Report, or FS</td>
+                <td>CA in practice who is his <strong>Partner ONLY</strong> (Not employee!)</td>
+                <td>Power of attorney to employee CA to sign FS or Net Worth/Stock Certificate &rarr; Guilty (also S2&middot;P2&middot;C1). Routine queries/GST appearance allowed.</td>
+              </tr>
+              <tr>
+                <td class="mono-cell">S2 &middot; P1 &middot; C2</td>
+                <td><strong>Certifying/submitting</strong> EOFS report without examination</td>
+                <td>Examination done by <strong>Self, Partner, Employee, OR Another CAip</strong></td>
+                <td>Broadest exception: employee or external CAip can examine, though partner must sign under C12.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="table-card">
+          <h3>02 &middot; ICAI Authorities, Information &amp; False Particulars</h3>
+          <p class="table-desc">Notice the distinction between withholding information, falsifying tenders/write-ups (First Schedule), and filing false returns/forms to ICAI bodies (Second Schedule).</p>
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>Citation</th>
+                <th>Applicability</th>
+                <th>Triggering Conduct</th>
+                <th>Memory Hook</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono-cell">S1 &middot; P3 &middot; C2</td>
+                <td>All Members (Practice or Not)</td>
+                <td>Fails to <strong>supply information</strong> or comply with requirements of ICAI, Council, Committees, DD, BoD, DC, QRB, or Appellate Authority</td>
+                <td><strong>Non-cooperation / Silence</strong> with ICAI bodies</td>
+              </tr>
+              <tr>
+                <td class="mono-cell">S1 &middot; P3 &middot; C3</td>
+                <td>All Members (Practice or Not)</td>
+                <td>Gives <strong>false information</strong> while inviting work from another CA, responding to tenders/enquiries, or advertising via write-up (C6/C7)</td>
+                <td><strong>Falsehood in Tenders / Write-ups</strong></td>
+              </tr>
+              <tr>
+                <td class="mono-cell">S2 &middot; P2 &middot; C3</td>
+                <td>All Members (Practice or Not)</td>
+                <td>Includes known false particulars in any <strong>SAF</strong> (Statement, Info, Return, Form) submitted to ICAI, Council, DD, BoD, DC, QRB, or AA</td>
+                <td><strong>False SAF to ICAI</strong> (Higher gravity — Second Schedule)</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="table-card">
+          <h3>03 &middot; Companies Act, 2013 Auditor Lifecycle &amp; Confidentiality</h3>
+          <p class="table-desc">Track the exact stage of the audit engagement—before acceptance, independence check, during audit execution, and confidentiality duty.</p>
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>Citation</th>
+                <th>Stage / Role</th>
+                <th>Core Mandate</th>
+                <th>Cross-Reference / Illustration</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono-cell">S1 &middot; P1 &middot; C8</td>
+                <td>Pre-Appointment (All Audits)</td>
+                <td>Communicate <strong>in writing</strong> with previous CA or 1932 Certified Auditor</td>
+                <td>Applies to statutory, tax, internal, concurrent audits; NOT needed if previous auditor was an engineer.</td>
+              </tr>
+              <tr>
+                <td class="mono-cell">S1 &middot; P1 &middot; C9</td>
+                <td>Pre-Appointment (Company Audit)</td>
+                <td>Ascertain compliance with <strong>Sec. 139, 140 &amp; 141</strong> of Companies Act, 2013</td>
+                <td>Verify valid appointment, removal/resignation notice, and absence of disqualifications before accepting.</td>
+              </tr>
+              <tr>
+                <td class="mono-cell">S2 &middot; P1 &middot; C4</td>
+                <td>Attest Independence</td>
+                <td>No opinion on FS where <strong>self, firm, or partner</strong> has substantial interest</td>
+                <td>Covers reports, certificates &amp; all attest functions; includes partner being director/employee of auditee.</td>
+              </tr>
+              <tr>
+                <td class="mono-cell">S2 &middot; P2 &middot; C5</td>
+                <td>Post-Appointment Execution</td>
+                <td>Act as auditor in contravention of <strong>Companies Act, 2013</strong></td>
+                <td>E.g., rendering prohibited Sec. 144 bookkeeping services after appointment, or failing to perform statutory duties.</td>
+              </tr>
+              <tr>
+                <td class="mono-cell">S2 &middot; P1 &middot; C1</td>
+                <td>Confidentiality (CA in Practice)</td>
+                <td>No disclosure of client info without <strong>client consent or legal duty</strong></td>
+                <td>SA 200 alignment; past-year tax fraud not represented by CA &rarr; advise client, do not report to tax authorities.</td>
+              </tr>
+              <tr>
+                <td class="mono-cell">S2 &middot; P2 &middot; C2</td>
+                <td>Confidentiality (CA in Service)</td>
+                <td>No disclosure of employer info without <strong>employer permission or legal duty</strong></td>
+                <td>Direct parallel to S2&middot;P1&middot;C1 for employed members.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="table-card">
+          <h3>04 &middot; Fees, Sharing, Money &amp; Imprisonment Splits</h3>
+          <p class="table-desc">Side-by-side splits for giving vs. taking money, client funds vs. fraud, and the 6-month imprisonment boundary.</p>
+          <table class="charter-table">
+            <thead>
+              <tr>
+                <th>Cluster</th>
+                <th>Clause A</th>
+                <th>Clause B</th>
+                <th>Exact Distinction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Sharing / Accepting (Practice)</strong></td>
+                <td class="mono-cell">S1 &middot; P1 &middot; C2 (Pay/Share)</td>
+                <td class="mono-cell">S1 &middot; P1 &middot; C3 (Accept POP)</td>
+                <td>C2 bars <em>paying</em> share/commission/brokerage (except ICAI member, partner/retired/LR, Reg. 53A). C3 bars <em>accepting</em> POP from non-member (except Reg. 53A).</td>
+              </tr>
+              <tr>
+                <td><strong>Sharing / Accepting (Service)</strong></td>
+                <td class="mono-cell">S1 &middot; P2 &middot; C1 (Pay Salary)</td>
+                <td class="mono-cell">S1 &middot; P2 &middot; C2 (Take Cut)</td>
+                <td>C1: Employed CA cannot share emoluments with <em>anyone</em> (not even another CA). C2: Cannot accept referral fee from employer&rsquo;s lawyer/CA/broker.</td>
+              </tr>
+              <tr>
+                <td><strong>Client Money Handling</strong></td>
+                <td class="mono-cell">S2 &middot; P1 &middot; C10 (Bank A/c)</td>
+                <td class="mono-cell">S2 &middot; P2 &middot; C4 (Embezzle)</td>
+                <td>C10: Keep client money (other than fees/expense advances) in separate bank A/c. C4: Defalcating/embezzling money received in professional capacity (fraud).</td>
+              </tr>
+              <tr>
+                <td><strong>Court Imprisonment</strong></td>
+                <td class="mono-cell">S1 &middot; P4 &middot; C1 (&le; 6 Months)</td>
+                <td class="mono-cell">S2 &middot; P3 &middot; C1 (&gt; 6 Months)</td>
+                <td>Civil or criminal court conviction: term <em>not exceeding</em> 6 months &rarr; First Schedule; term <em>exceeding</em> 6 months &rarr; Second Schedule.</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+    </section>
+
+    <!-- MODE 4: SCENARIO QUIZ -->
+    <section id="panel-quiz" class="hidden" aria-labelledby="tab-quiz">
+      <div class="quiz-shell">
+        <div class="controls-panel" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;">
+          <div>
+            <span class="field-label">Case-Study &amp; Citation Drill</span>
+            <p style="margin:2px 0 0; font-size:0.9rem; color:var(--on-surface-variant);" id="quiz-score-line">Score: 0 / 0 answered</p>
+          </div>
+          <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" onclick="restartQuiz()">
+              <i data-lucide="refresh-cw" aria-hidden="true"></i>
+              <span>Restart Quiz</span>
+            </button>
+          </div>
+        </div>
+        <div id="quiz-stage"></div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Source Basis: Chartered Accountants Act, 1949 (First Schedule Parts I–IV; Second Schedule Parts I–III) &amp; ICAI Code of Ethics / Council Guidelines study notes.</span>
+      <span>Progress persists automatically inside this Notebook workspace.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const PARTS_META = [
+      { id: `S1-P1`, schedule: 1, part: 1, label: `S1 · P1 Practice (12)`, title: `First Schedule — Part I`, subtitle: `Professional Misconduct in relation to Chartered Accountants in Practice (Clauses 1–12)` },
+      { id: `S1-P2`, schedule: 1, part: 2, label: `S1 · P2 Service (2)`, title: `First Schedule — Part II`, subtitle: `Professional Misconduct in relation to Chartered Accountants in Service (Clauses 1–2)` },
+      { id: `S1-P3`, schedule: 1, part: 3, label: `S1 · P3 General (3)`, title: `First Schedule — Part III`, subtitle: `Professional Misconduct in relation to Members of the Institute Generally (Clauses 1–3)` },
+      { id: `S1-P4`, schedule: 1, part: 4, label: `S1 · P4 Other (2)`, title: `First Schedule — Part IV`, subtitle: `Other Misconduct in relation to Members of the Institute Generally (Clauses 1–2)` },
+      { id: `S2-P1`, schedule: 2, part: 1, label: `S2 · P1 Practice (10)`, title: `Second Schedule — Part I`, subtitle: `Professional Misconduct in relation to Chartered Accountants in Practice (Clauses 1–10)` },
+      { id: `S2-P2`, schedule: 2, part: 2, label: `S2 · P2 General (5)`, title: `Second Schedule — Part II`, subtitle: `Professional Misconduct in relation to Members of the Institute Generally (Clauses 1–5)` },
+      { id: `S2-P3`, schedule: 2, part: 3, label: `S2 · P3 Other (1)`, title: `Second Schedule — Part III`, subtitle: `Other Misconduct in relation to Members of the Institute Generally (Clause 1)` }
+    ];
+
+    const CLAUSES_DATA = [
+      // FIRST SCHEDULE — PART I (1-12)
+      {
+        id: `S1-P1-C1`, schedule: 1, part: 1, clause: 1, code: `S1 · P1 · C1`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Allowing Any Person to Practice in Member's Name`,
+        trigger: `"1 = Practice in My Name" — Only another CAip who is Partner or Employee.`,
+        keywords: [`Practice in name`, `CAip + Partner`, `CAip + Employee`],
+        provision: `A Chartered Accountant in practice is deemed guilty of professional misconduct if he allows any person to practice in his name as a Chartered Accountant, unless such other person is also a Chartered Accountant in practice and is in partnership with or employed by him.`,
+        exceptions: `Permitted ONLY when both conditions are met: (1) the other person is a member of ICAI holding a Certificate of Practice (CAip), AND (2) that person is either a partner in the firm or an employee of the member.`,
+        trap: `CA Pant allowed CA Sant (newly qualified CA with COP) to sit in his office for 6 months, render independent tax consultancy to firm clients, and appear before authorities without salary or partnership share — Guilty under S1·P1·C1.`,
+        links: [`S1-P1-C12`, `S2-P1-C2`]
+      },
+      {
+        id: `S1-P1-C2`, schedule: 1, part: 1, clause: 2, code: `S1 · P1 · C2`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Sharing Fees, Commission, or Brokerage`,
+        trigger: `"2 = Do / Give Share" — Sharing is NOT caring (unless Reg. 53A list).`,
+        keywords: [`Pays / allows`, `Share / Commission`, `Reg. 53A list`],
+        provision: `Deemed guilty if he pays or allows or agrees to pay or allow, directly or indirectly, any share, commission or brokerage in the fees or profits of his professional business to any person other than permitted persons.`,
+        exceptions: `Permitted to share with: (1) a member of ICAI (even non-practicing), (2) a partner, retired partner, or legal representative of a deceased partner, or (3) members of prescribed professional bodies / qualifications under Reg. 53A: CS (ICSI), CMA (ICMAI), Advocate/LLB (Bar Council), Architect, Actuary, B.E./B.Tech, or recognized MBA.`,
+        trap: `Paying referral commission to a non-CA agent or unqualified person is misconduct. Notice that non-practicing ICAI members and MBA (under Reg. 53A) ARE allowed for fee sharing here, unlike partnership under Clause 4.`,
+        links: [`S1-P1-C3`, `S1-P1-C4`, `S1-P2-C1`]
+      },
+      {
+        id: `S1-P1-C3`, schedule: 1, part: 1, clause: 3, code: `S1 · P1 · C3`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Accepting Part of Profits of Non-Member's Work`,
+        trigger: `"3 = Take POP" — 2 gives share, 3 accepts Part of Profits.`,
+        keywords: [`Accepts POP`, `Non-member`, `Reg. 53A exception`],
+        provision: `Deemed guilty if he accepts or agrees to accept any part of the profits of the professional work of a person who is not a member of the Institute.`,
+        exceptions: `Nothing prohibits entering into profit-sharing or other similar arrangements with members of prescribed professional bodies or persons having prescribed qualifications under Reg. 53A (same list as Clause 2). Referral fees between practicing CAs are also permitted.`,
+        trap: `Receiving a percentage share of a property broker's or non-Reg. 53A consultant's fees/profits for referring a client triggers Clause 3.`,
+        links: [`S1-P1-C2`, `S1-P1-C4`, `S1-P2-C2`]
+      },
+      {
+        id: `S1-P1-C4`, schedule: 1, part: 1, clause: 4, code: `S1 · P1 · C4`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Entering into Partnership with Non-Permitted Persons`,
+        trigger: `"4 = Four-wall Partnership" — Same Reg. 53A list EXCEPT MBA.`,
+        keywords: [`Partnership`, `In/outside India`, `No MBA partner`],
+        provision: `Deemed guilty if he enters into partnership, in or outside India, with any person other than a CA in practice or permitted professionals.`,
+        exceptions: `Permitted partners: (1) CA in practice, (2) Member of prescribed professional body (CS, CMA, Advocate, Actuary, Architect, B.E./B.Tech — note MBA is excluded from Reg. 53B/Clause 4 partnership), (3) Person who but for residence abroad would qualify u/s 4(1)(v), or (4) Person whose qualifications are recognized by Central Government or Council for permitting such partnerships.`,
+        trap: `Becoming a partner with his brother in a commercial business violates both Clause 4 and Clause 11! Also, MBA is allowed for fee sharing (C2/C3) and Corporate Form of Practice (Ch. 17), NOT ordinary CA partnership under Clause 4.`,
+        links: [`S1-P1-C2`, `S1-P1-C3`, `S1-P1-C11`]
+      },
+      {
+        id: `S1-P1-C5`, schedule: 1, part: 1, clause: 5, code: `S1 · P1 · C5`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Securing Business through Prohibited Persons or Means`,
+        trigger: `"5 = Secure Business" — No touts, agents, or means not open to a CA.`,
+        keywords: [`Secures business`, `Non-employee/partner`, `Prohibited means`],
+        provision: `Deemed guilty if he secures, either through the services of a person who is not an employee of such Chartered Accountant or who is not his partner or by means which are not open to a Chartered Accountant, any professional business.`,
+        exceptions: `Proviso: Nothing herein shall prohibit any arrangement validly permitted in terms of Clauses (2), (3), and (4) of Part I.`,
+        trap: `Hiring a freelance marketing representative or paying an outsider to canvass audit engagements violates Clause 5 (and often Clause 6).`,
+        links: [`S1-P1-C2`, `S1-P1-C6`]
+      },
+      {
+        id: `S1-P1-C6`, schedule: 1, part: 1, clause: 6, code: `S1 · P1 · C6`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Soliciting Clients or Professional Work`,
+        trigger: `"6 = Solicit (Canvassing)" — No circular, ad, or asking audience to approach.`,
+        keywords: [`Solicits clients`, `Circular / Ad`, `Tender / Write-up`],
+        provision: `Deemed guilty if he solicits clients or professional work either directly or indirectly by circular, advertisement, personal communication or interview or by any other means.`,
+        exceptions: `Allowed: (1) Requesting/inviting work from another CA in practice, (2) Responding to tenders/enquiries per Council guidelines, (3) Dignified representation u/s 140(4)(iii) of Companies Act, 2013 expressing willingness to continue if re-appointed, (4) Advertisement via write-up/website/podcasts/CPE sponsorship strictly within Advertisement Guidelines, 2008.`,
+        trap: `Newspaper classified ad seeking partner/work with firm name & adjective expressions ("leading firm", "senior-most partner"), or CSR ad in firm name, or asking an audience to approach him for services — Guilty under Clauses 6 & 7.`,
+        links: [`S1-P1-C7`, `S1-P3-C3`]
+      },
+      {
+        id: `S1-P1-C7`, schedule: 1, part: 1, clause: 7, code: `S1 · P1 · C7`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Advertising Attainments or Using Other Designations`,
+        trigger: `"7 = Signboard & Designation" — Only "Chartered Accountant", never "Tax Consultant" or "CPA".`,
+        keywords: [`Designation`, `Visiting card / Letterhead`, `MoU bodies allowed`],
+        provision: `Deemed guilty if he advertises his professional attainments or services, or uses any designation or expressions other than "Chartered Accountant" on professional documents, visiting cards, letterheads or signboards.`,
+        exceptions: `Allowed: (1) University degrees established by law in India or recognized by CG (e.g., B.Com, M.Com, LLB), (2) Titles indicating membership of ICAI or another institution recognized by CG/Council (e.g., CA/CS/CMA prefixes, or foreign bodies with ICAI MoU like CAANZ, ICAN, MICPA, CPA Canada, CPA Australia, SAICA), (3) Write-up per Advertisement Guidelines.`,
+        trap: `Using "Tax Consultant" or initials "CPA" (without MoU context as disallowed initial) or "MP/MLA" on professional visiting cards is NOT permitted (also check Sec. 7 of CA Act).`,
+        links: [`S1-P1-C6`, `S1-P3-C3`]
+      },
+      {
+        id: `S1-P1-C8`, schedule: 1, part: 1, clause: 8, code: `S1 · P1 · C8`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Accepting Audit Without Communicating with Previous Auditor`,
+        trigger: `"8 = Communicate (Talk to previous mate in writing)" — Applies to ALL audits.`,
+        keywords: [`Written communication`, `All audit types`, `CA / 1932 Auditor`],
+        provision: `Deemed guilty if he accepts a position as auditor previously held by another Chartered Accountant or a certified auditor who has been issued a certificate under the Restricted Certificate Rules, 1932, without first communicating with him in writing.`,
+        exceptions: `Mandatory across ALL audits (statutory, tax, internal, concurrent). Does NOT apply if the previous assignment was held by a non-CA/non-certified auditor (e.g., an Engineer conducting internal audit). Positive proof of delivery (registered post/email acknowledgment) is essential.`,
+        trap: `Oral phone call or communicating AFTER accepting appointment is misconduct. Also check Council Guidelines Chapter VII (do not accept if undisputed audit fees of outgoing auditor remain unpaid, except sick unit) and Chapter VIII (unjustified removal).`,
+        links: [`S1-P1-C9`, `S2-P2-C1`]
+      },
+      {
+        id: `S1-P1-C9`, schedule: 1, part: 1, clause: 9, code: `S1 · P1 · C9`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Accepting Company Audit Without Checking Sec. 139, 140 & 141`,
+        trigger: `"9 = 139 (13-9!)" — Pre-appointment check of Sec. 139, 140 & 141.`,
+        keywords: [`Sec. 139 Appt`, `Sec. 140 Removal`, `Sec. 141 Disqual.`],
+        provision: `Deemed guilty if he accepts an appointment as auditor of a company without first ascertaining whether the requirements of Sections 139, 140, and 141 of the Companies Act, 2013 (or any other law pertaining to appointment of auditors) in respect of such appointment have been duly complied with.`,
+        exceptions: `No exception — incoming auditor must independently verify board/shareholder resolutions, special notice / retiring auditor representation (Sec. 140), and eligibility/disqualification (Sec. 141), rather than relying blindly on management's word.`,
+        trap: `Distinguish pre-appointment check (S1·P1·C9) from post-appointment Companies Act contraventions (S2·P2·C5) and attesting with substantial interest (S2·P1·C4).`,
+        links: [`S1-P1-C8`, `S2-P1-C4`, `S2-P2-C5`]
+      },
+      {
+        id: `S1-P1-C10`, schedule: 1, part: 1, clause: 10, code: `S1 · P1 · C10`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Charging Percentage-of-Profit or Contingent Fees`,
+        trigger: `"10 = 10% Contingent Fee" — Fees cannot depend on findings or profit %.`,
+        keywords: [`% of profits`, `Contingent on findings`, `Reg. 192 exceptions`],
+        provision: `Deemed guilty if he charges or offers to charge, accepts or offers to accept in respect of any professional employment fees which are based on a percentage of profits or which are contingent upon the findings or results of such employment, except as permitted under any regulations made under this Act.`,
+        exceptions: `Regulation 192 permits percentage/contingent fees in specific cases: receiver or liquidator (% of assets realized/distributed), auditor of a co-operative society (% of paid-up capital/working capital/income), valuer for direct taxes/duties, certain management consultancy services, or non-assurance services permitted under Reg. 192.`,
+        trap: `Charging 5% of tax refund recovered or 1% of bank loan sanctioned in an assurance/tax representation engagement outside Reg. 192 is guilty under Clause 10 (and Reg. 192 / S2·P2·C1).`,
+        links: [`S2-P2-C1`, `S1-P1-C2`]
+      },
+      {
+        id: `S1-P1-C11`, schedule: 1, part: 1, clause: 11, code: `S1 · P1 · C11`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Engaging in Any Other Business or Occupation`,
+        trigger: `"11 = 1 + 1 Occupation Barred" — Once a CAip, no second occupation without Council permission.`,
+        keywords: [`Other occupation`, `Reg. 190A`, `General vs Specific`],
+        provision: `Deemed guilty if he engages in any business or occupation other than the profession of Chartered Accountant unless permitted by the Council so to engage.`,
+        exceptions: `Proviso: Permitted to be a Director Simplicitor (not MD/WTD) of a company. General permission (Reg. 190A) includes: employment under CA/firm, part-time/full-time non-business concern employment, private tutorship/lecturing within prescribed hours, equity/currency/cash-settled commodity derivatives (personal capacity), Special Executive Magistrate, paper setter, family business with NO active management. Specific prior permission needed for MD/WTD or full-time lecturer.`,
+        trap: `Being Executive Chairman or MD/WTD without specific Council permission, or trading in non-cash-settled commodity derivatives, or becoming full-time college lecturer without permission — Guilty. Also note: if partner B becomes officer/MD of company, partner C must vacate audit u/s 141(4).`,
+        links: [`S1-P1-C4`, `S2-P2-C1`, `S2-P1-C4`]
+      },
+      {
+        id: `S1-P1-C12`, schedule: 1, part: 1, clause: 12, code: `S1 · P1 · C12`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Allowing Non-Partner to Sign Financial Statements or Reports`,
+        trigger: `"12 = Sign (Partner Only)" — Employee CA CANNOT sign FS, BS, P&L, or Certificates.`,
+        keywords: [`Sign FS / BS / P&L`, `Partner only`, `No Employee / Staff`],
+        provision: `Deemed guilty if he allows a person not being a member of the Institute in practice, or a member not being his partner, to sign on his behalf or on behalf of his firm, any balance sheet, profit and loss account, report or financial statements.`,
+        exceptions: `Permitted ONLY to a member of ICAI in practice who is his partner. Routine operational correspondence (audit queries, cash verification memos, draft observation letters, attending GST proceedings as authorized representative) may be delegated to articles/staff/qualified assistants.`,
+        trap: `Giving Power of Attorney to an employee CA to sign FS/reports during foreign tour, or letting an assistant CA sign a Stock Certificate or Net Worth Certificate for a bank — Guilty under S1·P1·C12 (and S2·P2·C1).`,
+        links: [`S1-P1-C1`, `S2-P1-C2`, `S2-P2-C1`]
+      },
+
+      // FIRST SCHEDULE — PART II (1-2)
+      {
+        id: `S1-P2-C1`, schedule: 1, part: 2, clause: 1, code: `S1 · P2 · C1`, partId: `S1-P2`, scope: `CA in Service`,
+        title: `Paying Share of Employment Emoluments`,
+        trigger: `"Service C1 = Give Salary Share" — Cannot share salary with anyone (not even another CA).`,
+        keywords: [`CA in Service`, `Share emoluments`, `Absolute bar`],
+        provision: `A member of the Institute (in service) is deemed guilty of professional misconduct if he pays or allows or agrees to pay directly or indirectly to any person any share in the emoluments of the employment undertaken by him.`,
+        exceptions: `No exception (not even with another Chartered Accountant).`,
+        trap: `Mirror image of S1·P1·C2 (giving fees in practice), but stricter — an employed CA cannot share his salary/emoluments with any person.`,
+        links: [`S1-P1-C2`, `S1-P2-C2`]
+      },
+      {
+        id: `S1-P2-C2`, schedule: 1, part: 2, clause: 2, code: `S1 · P2 · C2`, partId: `S1-P2`, scope: `CA in Service`,
+        title: `Accepting Commission or Gratification from Employer's Agents`,
+        trigger: `"Service C2 = Take Kickback" — No cut from Lawyer, CA, Broker, Agent, or Customer of employer.`,
+        keywords: [`CA in Service`, `Referral fee`, `Commission / Gratification`],
+        provision: `Deemed guilty if he accepts or agrees to accept any part of fees, profits or gains from a lawyer, a Chartered Accountant or broker engaged by such company, firm or person or agent or customer of such company, firm or person by way of commission or gratification.`,
+        exceptions: `Placement agency commission received by an external agency is separate; an employed CA himself cannot receive referral fees or kickbacks from professionals/brokers engaged by his employer.`,
+        trap: `Mr. C (CA in employment) recommends a particular lawyer to his employer and receives a referral fee out of the professional fee paid by the employer — Guilty under S1·P2·C2.`,
+        links: [`S1-P1-C3`, `S1-P2-C1`]
+      },
+
+      // FIRST SCHEDULE — PART III (1-3)
+      {
+        id: `S1-P3-C1`, schedule: 1, part: 3, clause: 1, code: `S1 · P3 · C1`, partId: `S1-P3`, scope: `All Members`,
+        title: `Acting as Fellow Without Being a Fellow (FCA)`,
+        trigger: `"General C1 = Fake Fellow" — ACA posing as FCA.`,
+        keywords: [`Not a Fellow`, `Acts as FCA`, `ACA vs FCA`],
+        provision: `A member of the Institute, whether in practice or not, is deemed guilty of professional misconduct if not being a fellow of the Institute, he acts as a fellow of the Institute.`,
+        exceptions: `Must hold valid Fellowship (FCA) status granted by ICAI after completing requisite continuous practice/service years and fee formalities before using "FCA".`,
+        trap: `Printing "FCA" on letterheads or signing as a Fellow while still an Associate Member (ACA) violates S1·P3·C1.`,
+        links: [`S1-P1-C7`, `S2-P2-C1`]
+      },
+      {
+        id: `S1-P3-C2`, schedule: 1, part: 3, clause: 2, code: `S1 · P3 · C2`, partId: `S1-P3`, scope: `All Members`,
+        title: `Failing to Supply Information or Comply with ICAI Bodies`,
+        trigger: `"General C2 = Withholding Info / Non-Compliance with ICAI Authorities".`,
+        keywords: [`Fail to supply info`, `ICAI / Council / QRB`, `DD / BoD / DC / AA`],
+        provision: `Deemed guilty if he does not supply the information called for, or does not comply with the requirements asked for, by the Institute, Council or any of its Committees, Director (Discipline), Board of Discipline, Disciplinary Committee, Quality Review Board, or the Appellate Authority.`,
+        exceptions: `Various standing and non-standing committees constituted u/s 17 of the CA Act, 1949 may issue directions; non-compliance or withholding requested information is automatic misconduct.`,
+        trap: `Do not confuse with S1·P3·C3 (false info in tenders/write-ups) or S2·P2·C3 (submitting false particulars in SAF to ICAI authorities). C2 is failing/refusing to supply or comply.`,
+        links: [`S1-P3-C3`, `S2-P2-C3`]
+      },
+      {
+        id: `S1-P3-C3`, schedule: 1, part: 3, clause: 3, code: `S1 · P3 · C3`, partId: `S1-P3`, scope: `All Members`,
+        title: `Giving False Information in Tenders, Write-ups, or Inviting CA Work`,
+        trigger: `"General C3 = False Info in Tenders / Write-ups / Inviting CA Work".`,
+        keywords: [`Inviting CA work`, `Tenders / Enquiries`, `False info in C6/C7`],
+        provision: `Deemed guilty if while inviting professional work from another Chartered Accountant or while responding to tenders or enquiries or while advertising through a write-up or anything as provided for in Clauses (6) and (7) of Part I of this Schedule, he gives information knowing it to be false.`,
+        exceptions: `Knowledge of falsity at the time of submission is key.`,
+        trap: `Exaggerating firm experience, partner count, or past turnover in a tender bid or permitted write-up triggers S1·P3·C3 (whereas submitting false particulars in a statutory ICAI return/form triggers S2·P2·C3).`,
+        links: [`S1-P1-C6`, `S1-P1-C7`, `S1-P3-C2`, `S2-P2-C3`]
+      },
+
+      // FIRST SCHEDULE — PART IV (1-2)
+      {
+        id: `S1-P4-C1`, schedule: 1, part: 4, clause: 1, code: `S1 · P4 · C1`, partId: `S1-P4`, scope: `Other Misconduct`,
+        title: `Court Conviction Punishable with Imprisonment up to 6 Months`,
+        trigger: `"Other C1 = Jail ≤ 6 Months" — Civil or criminal court offence ≤ 6m.`,
+        keywords: [`Court conviction`, `Up to 6 months`, `Personal or Prof.`],
+        provision: `A member of the Institute, whether in practice or not, is deemed guilty of other misconduct if he is held guilty by any civil or criminal court for an offence which is punishable with imprisonment for a term not exceeding six months.`,
+        exceptions: `Look at the statutory punishment ceiling ("not exceeding 6 months") — if the offence is punishable with imprisonment EXCEEDING 6 months, it shifts to Second Schedule Part III Clause 1.`,
+        trap: `Remember the boundary: ≤ 6 months = First Schedule Part IV Clause 1; > 6 months = Second Schedule Part III Clause 1.`,
+        links: [`S2-P3-C1`, `S1-P4-C2`]
+      },
+      {
+        id: `S1-P4-C2`, schedule: 1, part: 4, clause: 2, code: `S1 · P4 · C2`, partId: `S1-P4`, scope: `Other Misconduct`,
+        title: `Bringing Disrepute to the Profession or Institute`,
+        trigger: `"Other C2 = Disrepute" — Dishonoured cheque, personal work to articles, unethical advice.`,
+        keywords: [`Brings disrepute`, `Personal affairs`, `Council opinion`],
+        provision: `Deemed guilty of other misconduct if, in the opinion of the Council, he brings disrepute to the profession or the Institute as a result of his action whether or not related to his professional work.`,
+        exceptions: `No fixed list — judged by Council opinion; covers non-professional personal acts as well as unethical conduct surrounding professional work.`,
+        trap: `Classic exam cases: (1) Cheque dishonoured due to insufficient funds u/s 138 NI Act, (2) Engaging article assistant for Central Council election campaigning, (3) Offering to file Bank Manager's IT return free as quid pro quo for a Rs. 25 lakh loan, (4) Advising MD to inflate sales with "orders under negotiation" (Guilty under S2·P1·C7 & S1·P4·C2).`,
+        links: [`S1-P4-C1`, `S2-P1-C7`]
+      },
+
+      // SECOND SCHEDULE — PART I (1-10)
+      {
+        id: `S2-P1-C1`, schedule: 2, part: 1, clause: 1, code: `S2 · P1 · C1`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Disclosing Confidential Client Information`,
+        trigger: `"1 = Confidentiality (Secret #1)" — Never disclose without Client Consent or Law.`,
+        keywords: [`Confidentiality`, `Client consent`, `Required by law`],
+        provision: `A Chartered Accountant in practice is deemed guilty of professional misconduct if he discloses information acquired in the course of his professional engagement to any person other than his client so engaging him, without the consent of his client or otherwise than as required by any law for the time being in force.`,
+        exceptions: `Permitted ONLY when: (1) explicit consent of the client is obtained, OR (2) disclosure is compelled by any law for the time being in force (e.g., statutory fraud reporting u/s 143(12), court summons).`,
+        trap: `Exam case: During current tax representation, CA discovers documents showing tax fraud by the businessman in past years for which the CA did NOT represent him. CA is NOT liable to disclose to tax authorities (should advise client to disclose; may continue or withdraw). Also no duty to share audit working papers with outside agencies unless legally required.`,
+        links: [`S2-P2-C2`, `S2-P1-C5`]
+      },
+      {
+        id: `S2-P1-C2`, schedule: 2, part: 1, clause: 2, code: `S2 · P1 · C2`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Certifying Report on Examination of Financial Statements Without Examination`,
+        trigger: `"2 = Report Though Examine (EOFS)" — Must be examined by Self, Partner, Employee, or Another CAip.`,
+        keywords: [`Certifies / submits`, `EOFS`, `4 Permitted examiners`],
+        provision: `Deemed guilty if he certifies or submits in his name, or in the name of his firm, a report of an examination of financial statements unless the examination of such statements and the related records has been made by him or by a partner or an employee in his firm or by another Chartered Accountant in practice.`,
+        exceptions: `Examination may be conducted by: (1) Himself, (2) His partner, (3) An employee in his firm, OR (4) Another Chartered Accountant in practice (e.g., branch auditor).`,
+        trap: `Signing or certifying financial statements or stock/valuation examination reports solely on management representations or unverified client schedules without examination by the 4 permitted persons — Guilty.`,
+        links: [`S1-P1-C1`, `S1-P1-C12`, `S2-P1-C7`]
+      },
+      {
+        id: `S2-P1-C3`, schedule: 2, part: 1, clause: 3, code: `S2 · P1 · C3`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Vouching for the Accuracy of Future Earnings Forecast`,
+        trigger: `"3 = Forecast Accuracy" — Can compile/review projections, NEVER vouch for accuracy.`,
+        keywords: [`Estimate of earnings`, `Future transactions`, `Vouch accuracy`],
+        provision: `Deemed guilty if he permits his name or the name of his firm to be used in connection with an estimate of earnings contingent upon future transactions in a manner which may lead to the belief that he vouches for the accuracy of the forecast.`,
+        exceptions: `Permitted (aligned with SAE 3400) to prepare or report on prospective financial information/projections IF the CA clearly states: (1) sources of information, (2) basis of forecasts, (3) major assumptions made, and (4) explicitly disclaims that he does NOT vouch for the accuracy of the forecast.`,
+        trap: `Signing a projected profit statement for a bank loan without explicit disclaimer on assumptions and non-vouching of accuracy violates S2·P1·C3.`,
+        links: [`S2-P1-C2`, `S2-P1-C7`]
+      },
+      {
+        id: `S2-P1-C4`, schedule: 2, part: 1, clause: 4, code: `S2 · P1 · C4`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Expressing Opinion Where Member/Firm/Partner Has Substantial Interest`,
+        trigger: `"4 = Substantial Interest" — Financial stake, employee, or partner-director compromises attest.`,
+        keywords: [`Opinion on FS`, `Substantial interest`, `Partner / Firm`],
+        provision: `Deemed guilty if he expresses his opinion on financial statements of any business or any enterprise in which he, his firm, or a partner in his firm has a substantial interest.`,
+        exceptions: `Covers all attest functions (audit reports, certificates, FS opinions). "Substantial interest" extends beyond monetary shareholding to roles such as the CA or his partner being an employee or director of the enterprise.`,
+        trap: `If Mr. B (partner of Mr. C) is an officer/director of a company, Mr. C cannot act as statutory auditor (disqualified u/s 141(3)(c) & must vacate u/s 141(4)); expressing opinion triggers S2·P1·C4 (and Mr. B faces S1·P1·C11 if MD/WTD).`,
+        links: [`S1-P1-C9`, `S1-P1-C11`, `S2-P2-C5`]
+      },
+      {
+        id: `S2-P1-C5`, schedule: 2, part: 1, clause: 5, code: `S2 · P1 · C5`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Failing to Disclose a Known Material Fact Missing from FS`,
+        trigger: `"5 = Material Fact Missing" — Known omission in FS not reported by CA.`,
+        keywords: [`Material fact`, `Not disclosed in FS`, `Professional capacity`],
+        provision: `Deemed guilty if he fails to disclose a material fact known to him which is not disclosed in a financial statement, but disclosure of which is necessary in making such financial statement where he is concerned with that financial statement in a professional capacity.`,
+        exceptions: `Applies when the CA acts in a professional capacity concerning that FS (e.g., auditor). Note contrast with non-audit representation: submitting data provided by client as authorized representative before tax authorities without certification may fall outside (check factual role carefully).`,
+        trap: `Auditee omits a material pending litigation from Notes to Accounts; auditor knows of it and still stays silent in the audit report — Guilty under S2·P1·C5.`,
+        links: [`S2-P1-C6`, `S2-P1-C7`, `S2-P1-C8`]
+      },
+      {
+        id: `S2-P1-C6`, schedule: 2, part: 1, clause: 6, code: `S2 · P1 · C6`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Failing to Report a Known Material Misstatement in FS`,
+        trigger: `"6 = Misstatement Known" — Misstatement appears in FS and CA stays silent.`,
+        keywords: [`Material misstatement`, `Appears in FS`, `Failure to report`],
+        provision: `Deemed guilty if he fails to report a material misstatement known to him to appear in a financial statement with which he is concerned in a professional capacity.`,
+        exceptions: `C5 covers an omitted fact (disclosure missing); C6 covers an affirmative false/misstated figure appearing in the FS. Both require knowledge and professional capacity.`,
+        trap: `Compiling and signing two different Balance Sheets (one for bank, another inflating assets by 20% for a term-lending institution, neither matching books) — Guilty under C5/C6/C7! Conversely, merely submitting client-supplied statements as an authorized tax representative without audit/certification was held Not Guilty under C5/C6 in the source case.`,
+        links: [`S2-P1-C5`, `S2-P1-C7`]
+      },
+      {
+        id: `S2-P1-C7`, schedule: 2, part: 1, clause: 7, code: `S2 · P1 · C7`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Lack of Due Diligence or Gross Negligence`,
+        trigger: `"7 = Due Diligence (7-12)" — Gross negligence or delay in professional duties.`,
+        keywords: [`Due diligence`, `Gross negligence`, `CAip duty`],
+        provision: `Deemed guilty if he does not exercise due diligence, or is grossly negligent in the conduct of his professional duties.`,
+        exceptions: `Applies to a CA in practice. When a CA in service/employee fails to exercise due diligence, Council Guidelines Chapter 2 applies instead of S2·P1·C7.`,
+        trap: `Failing to complete audit work and submit the audit report within due time (Mr. D case), or advising MD to include "orders under negotiation" in sales and issuing a clean report without verification (Mr. Yuvi case — Guilty under S2·P1·C7 & S1·P4·C2).`,
+        links: [`S2-P1-C8`, `S2-P1-C9`, `S1-P4-C2`]
+      },
+      {
+        id: `S2-P1-C8`, schedule: 2, part: 1, clause: 8, code: `S2 · P1 · C8`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Failing to Obtain Sufficient Information for Expressing Opinion`,
+        trigger: `"8 = Insufficient Info (No SAAE)" — Issuing opinion without sufficient audit evidence.`,
+        keywords: [`Sufficient info`, `Negate opinion`, `SA 500 / 705`],
+        provision: `Deemed guilty if he fails to obtain sufficient information which is necessary for expression of an opinion or its exceptions are sufficiently material to negate the expression of an opinion.`,
+        exceptions: `Aligned with SA 500 & SA 705: if sufficient appropriate audit evidence cannot be obtained, the auditor must qualify or disclaim opinion rather than issue an unsupported clean opinion.`,
+        trap: `Issuing an unmodified report despite pervasive scope limitations or missing core records triggers both C7 and C8.`,
+        links: [`S2-P1-C7`, `S2-P1-C9`]
+      },
+      {
+        id: `S2-P1-C9`, schedule: 2, part: 1, clause: 9, code: `S2 · P1 · C9`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Failing to Invite Attention to Material Departure from Auditing Procedure`,
+        trigger: `"9 = Audit Departure" — Ignoring SAs / generally accepted audit procedures.`,
+        keywords: [`Material departure`, `Accepted procedure`, `Standards on Auditing`],
+        provision: `Deemed guilty if he fails to invite attention to any material departure from the generally accepted procedure of audit applicable to the circumstances.`,
+        exceptions: `Where mandatory Standards on Auditing (SAs) or statutory audit procedures are materially departed from without proper justification and disclosure in the report.`,
+        trap: `Closely paired with C7 (Gross Negligence) and C8 (Insufficient Info) when an auditor skips essential SA procedures like physical inventory or bank confirmations without disclosure.`,
+        links: [`S2-P1-C7`, `S2-P1-C8`]
+      },
+      {
+        id: `S2-P1-C10`, schedule: 2, part: 1, clause: 10, code: `S2 · P1 · C10`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Failing to Keep Client Moneys in a Separate Bank Account`,
+        trigger: `"10 = Separate Bank A/c" — Client funds (other than fees/expense advance) segregated.`,
+        keywords: [`Client moneys`, `Separate bank A/c`, `Reasonable time`],
+        provision: `Deemed guilty if he fails to keep moneys of his client other than fees or remuneration or money meant to be expended in a separate banking account or to use such moneys for purposes for which they are intended within a reasonable time.`,
+        exceptions: `Does NOT apply to: (1) fees or remuneration received from client, OR (2) advance received against estimated expenses to be incurred while rendering services (e.g., CA N receiving Rs. 2 lakh advance against estimated Rs. 2.50 lakh travel visit expenses — Not Guilty).`,
+        trap: `Depositing client tax-payment funds or escrow money into the firm's general current account or delaying remittance beyond reasonable time violates C10; outright misappropriation violates S2·P2·C4.`,
+        links: [`S2-P2-C4`]
+      },
+
+      // SECOND SCHEDULE — PART II (1-5)
+      {
+        id: `S2-P2-C1`, schedule: 2, part: 2, clause: 1, code: `S2 · P2 · C1`, partId: `S2-P2`, scope: `All Members`,
+        title: `Contravening CA Act, Regulations, or Council Guidelines`,
+        trigger: `"P2-C1 = Catch-All Contravention" — Reg. 47, 48, 190A, 192 & Council Guidelines.`,
+        keywords: [`CA Act 1949`, `Regulations 47/48`, `Council Guidelines`],
+        provision: `A member of the Institute, whether in practice or not, is deemed guilty of professional misconduct if he contravenes any of the provisions of this Act or the regulations made thereunder or any guidelines issued by the Council.`,
+        exceptions: `Key Regulations tested: Reg. 47 (no premium or loan from articled clerk/relative in connection with articleship — loan from company where article has no direct interest is okay), Reg. 48 (stipend MUST be paid monthly; annual agreement even with interest is misconduct), Reg. 190A (other business), Reg. 192 (contingent fees), max 10 articles, 35–45 hrs/week. Key Guidelines: max 60 tax audits u/s 44AB, Corporate Form of Practice (Ch. 17), Books of account (Ch. 5), Unjustified removal (Ch. 8), Minimum fees (Ch. 9).`,
+        trap: `Almost any violation of First Schedule clauses or Council Guidelines (like signing via POA employee CA, paying stipend annually, exceeding 60 tax audits) also triggers S2·P2·C1.`,
+        links: [`S1-P1-C10`, `S1-P1-C11`, `S1-P1-C12`]
+      },
+      {
+        id: `S2-P2-C2`, schedule: 2, part: 2, clause: 2, code: `S2 · P2 · C2`, partId: `S2-P2`, scope: `All Members (Service)`,
+        title: `Disclosing Confidential Employer Information (Employee CA)`,
+        trigger: `"P2-C2 = Employee Confidentiality" — Parallel to S2·P1·C1 for employed CAs.`,
+        keywords: [`Employee CA`, `Confidential info`, `Employer permission / Law`],
+        provision: `Deemed guilty if, being an employee of any company, firm or person, he discloses confidential information acquired in the course of his employment except as and when required by any law for the time being in force or except as permitted by the employer.`,
+        exceptions: `Permitted ONLY when required by any law for the time being in force OR explicitly permitted by the employer.`,
+        trap: `Note the symmetry: S2·P1·C1 protects client secrets from a CA in practice; S2·P2·C2 protects employer secrets from a CA in service.`,
+        links: [`S2-P1-C1`]
+      },
+      {
+        id: `S2-P2-C3`, schedule: 2, part: 2, clause: 3, code: `S2 · P2 · C3`, partId: `S2-P2`, scope: `All Members`,
+        title: `Submitting Known False Particulars in SAF to ICAI Authorities`,
+        trigger: `"P2-C3 = False SAF to ICAI" — SAF = Statement, Info, Return, or Form.`,
+        keywords: [`SAF (Return/Form)`, `Known to be false`, `ICAI / QRB / DC / AA`],
+        provision: `Deemed guilty if he includes in any information, statement, return or form to be submitted to the Institute, Council or any of its Committees, Director (Discipline), Board of Discipline, Disciplinary Committee, Quality Review Board or the Appellate Authority any particulars knowing them to be false.`,
+        exceptions: `Requires knowing inclusion of false particulars in submissions to ICAI regulatory/disciplinary bodies.`,
+        trap: `Submitting false partner details or false COP/article registration particulars to ICAI (e.g., Mr. P & Mr. Q colluding on false return) violates S2·P2·C3 — heavier than S1·P3·C3 (falsehood in tenders/write-ups).`,
+        links: [`S1-P3-C2`, `S1-P3-C3`]
+      },
+      {
+        id: `S2-P2-C4`, schedule: 2, part: 2, clause: 4, code: `S2 · P2 · C4`, partId: `S2-P2`, scope: `All Members`,
+        title: `Defalcating or Embezzling Moneys Received in Professional Capacity`,
+        trigger: `"P2-C4 = 4-Fraud" — Stealing or embezzling money received in professional capacity.`,
+        keywords: [`Defalcates`, `Embezzles`, `Treated as Fraud`],
+        provision: `Deemed guilty if he defalcates or embezzles moneys received in his professional capacity.`,
+        exceptions: `Zero tolerance — treated directly as fraud and grave misconduct under the Second Schedule.`,
+        trap: `Distinguish from S2·P1·C10: failing to put client money in a separate bank account is C10; misappropriating/stealing that money is C4.`,
+        links: [`S2-P1-C10`]
+      },
+      {
+        id: `S2-P2-C5`, schedule: 2, part: 2, clause: 5, code: `S2 · P2 · C5`, partId: `S2-P2`, scope: `All Members`,
+        title: `Acting as Company Auditor in Contravention of Companies Act, 2013`,
+        trigger: `"P2-C5 = Post-Appointment Companies Act Violation" — Conducting audit unlawfully.`,
+        keywords: [`Post-appointment`, `Companies Act 2013`, `Sec. 143 / 144`],
+        provision: `Deemed guilty if he acts as an auditor of the company in contravention of the provisions of the Companies Act, 2013.`,
+        exceptions: `Upholds sanctity of statutory obligations while acting as auditor (e.g., not rendering prohibited non-audit services u/s 144 like bookkeeping after appointment, fulfilling mandatory audit procedures and fraud reporting u/s 143).`,
+        trap: `Exam distinction: Failing to check Sec. 139–141 BEFORE accepting = S1·P1·C9. Failing to comply with Companies Act duties AFTER becoming auditor = S2·P2·C5.`,
+        links: [`S1-P1-C9`, `S2-P1-C4`]
+      },
+
+      // SECOND SCHEDULE — PART III (1)
+      {
+        id: `S2-P3-C1`, schedule: 2, part: 3, clause: 1, code: `S2 · P3 · C1`, partId: `S2-P3`, scope: `Other Misconduct`,
+        title: `Court Conviction Punishable with Imprisonment Exceeding 6 Months`,
+        trigger: `"S2-P3-C1 = Jail > 6 Months" — Gravity escalates to Second Schedule.`,
+        keywords: [`Court conviction`, `Exceeding 6 months`, `Other misconduct`],
+        provision: `A member of the Institute, whether in practice or not, is deemed guilty of other misconduct if he is guilty by any civil or criminal court for an offence which is punishable with imprisonment for a term exceeding six months.`,
+        exceptions: `Sole clause in Part III of the Second Schedule. Contrasts directly with S1·P4·C1 (imprisonment not exceeding 6 months).`,
+        trap: `Check the exact statutory wording in exam questions: "punishable with imprisonment exceeding 6 months" triggers Second Schedule Part III Clause 1 regardless of whether the act was personal or professional.`,
+        links: [`S1-P4-C1`, `S1-P4-C2`]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        scenario: `CA Pant allowed CA Sant (a newly qualified CA with COP) to sit in his office for 6 months, provide independent tax consultancy to firm clients, and appear before tax authorities on behalf of the firm without paying him salary or a share of profits.`,
+        question: `Which clause primarily holds CA Pant guilty of professional misconduct?`,
+        options: [
+          `First Schedule, Part I, Clause (1) — Allowing another to practice in his name unless partner or employee`,
+          `First Schedule, Part I, Clause (12) — Allowing non-partner to sign financial statements`,
+          `Second Schedule, Part I, Clause (2) — Certifying EOFS without examination`,
+          `First Schedule, Part I, Clause (4) — Entering into prohibited partnership`
+        ],
+        answerIndex: 0,
+        explanation: `Under S1·P1·C1, a CAip can allow another person to practice in his name ONLY if that person is also a CA in practice AND is either his partner or his employee. Since CA Sant was neither partner nor employee, CA Pant is guilty under Clause (1).`
+      },
+      {
+        id: `q2`,
+        scenario: `CA Smart left for a Europe tour and gave a Power of Attorney to his employee (who is a qualified Chartered Accountant) to sign a client's urgent Stock Certificate and Financial Statements on his behalf.`,
+        question: `Under which clause is CA Smart guilty?`,
+        options: [
+          `First Schedule, Part I, Clause (1) only`,
+          `First Schedule, Part I, Clause (12) and Second Schedule, Part II, Clause (1)`,
+          `Second Schedule, Part I, Clause (7) only`,
+          `Not guilty because the employee is a qualified CA`
+        ],
+        answerIndex: 1,
+        explanation: `Under S1·P1·C12, ONLY a CA in practice who is a PARTNER can sign a Balance Sheet, P&L, Report, or Financial Statement (including Stock/Net Worth certificates). An employee CA cannot sign even with a Power of Attorney. This also contravenes ICAI regulations/guidelines under S2·P2·C1.`
+      },
+      {
+        id: `q3`,
+        scenario: `Mr. C, a Chartered Accountant in employment, recommends a particular lawyer to his employer. Out of the professional fee received from the employer, the lawyer pays a referral fee to Mr. C.`,
+        question: `Which provision did Mr. C violate?`,
+        options: [
+          `First Schedule, Part I, Clause (3)`,
+          `First Schedule, Part II, Clause (1)`,
+          `First Schedule, Part II, Clause (2)`,
+          `Second Schedule, Part II, Clause (2)`
+        ],
+        answerIndex: 2,
+        explanation: `First Schedule, Part II, Clause (2) applies specifically to a CA in Service who accepts or agrees to accept any part of fees, profits or gains from a lawyer, CA, or broker engaged by his employer by way of commission or gratification.`
+      },
+      {
+        id: `q4`,
+        scenario: `In the previous financial year, the internal audit of H Ltd. was conducted by Mr. Engineer (an engineering professional). In the current year, CA New is appointed as the internal auditor and accepts without writing to Mr. Engineer.`,
+        question: `Is CA New guilty under First Schedule, Part I, Clause (8)?`,
+        options: [
+          `Yes — Clause (8) applies to all internal audits regardless of who held it earlier`,
+          `No — Clause (8) requires communicating only if the previous auditor was a CA or 1932 Certified Auditor`,
+          `Yes — under First Schedule, Part I, Clause (9)`,
+          `Yes — under Second Schedule, Part II, Clause (5)`
+        ],
+        answerIndex: 1,
+        explanation: `S1·P1·C8 requires prior written communication only when the position of auditor was previously held by another Chartered Accountant or a certified auditor under the Restricted Certificate Rules, 1932. Since the predecessor was an Engineer, Clause (8) is not triggered.`
+      },
+      {
+        id: `q5`,
+        scenario: `While representing a businessman before tax authorities on current matters, a CA in practice comes across documents indicating tax fraud in past years for which the CA did NOT represent the client.`,
+        question: `Under Second Schedule, Part I, Clause (1), what is the CA's obligation?`,
+        options: [
+          `Must immediately report the past-year tax fraud to the Income Tax Department`,
+          `Not liable to disclose to tax authorities; advise the client to make a disclosure`,
+          `Guilty under S2·P1·C5 if he stays silent before tax authorities`,
+          `Must disclose under S2·P2·C2`
+        ],
+        answerIndex: 1,
+        explanation: `Under S2·P1·C1 (Confidentiality) and the Code of Conduct on taxation matters, if discovered fraud relates to past years for which the member did not represent the client, the member is NOT liable to disclose to tax authorities; he should advise the client to disclose.`
+      },
+      {
+        id: `q6`,
+        scenario: `CA N received an advance of Rs. 2,00,000 from a client against estimated travel and out-of-pocket visit expenses of Rs. 2,50,000 to be incurred while rendering professional services, and deposited it in his regular bank account.`,
+        question: `Has CA N violated Second Schedule, Part I, Clause (10)?`,
+        options: [
+          `Yes — all client money must go into a separate bank account`,
+          `No — an advance against fees or money meant to be expended is excluded from Clause (10)`,
+          `Yes — he is guilty of embezzlement under S2·P2·C4`,
+          `Yes — unless spent within 7 days`
+        ],
+        answerIndex: 1,
+        explanation: `S2·P1·C10 explicitly excludes "fees or remuneration or money meant to be expended" from the separate bank account requirement. Therefore, CA N is NOT guilty.`
+      },
+      {
+        id: `q7`,
+        scenario: `CA Yuvi, auditor of Prime Ltd., advised the Managing Director to include "orders under negotiation" in sales to inflate profits, and subsequently issued a clean report on the Balance Sheet without examining the accounts.`,
+        question: `Which combination of clauses applies to CA Yuvi?`,
+        options: [
+          `S2·P1·C7 (Gross Negligence) and S1·P4·C2 (Bringing Disrepute to the Profession)`,
+          `S1·P1·C6 (Soliciting) and S1·P1·C7 (Designation)`,
+          `S1·P2·C1 and S2·P3·C1`,
+          `S1·P1·C9 only`
+        ],
+        answerIndex: 0,
+        explanation: `Issuing a clean report without verifying accounts is gross negligence under S2·P1·C7, and advising the MD on an unethical accounting manipulation brings disrepute to the profession under S1·P4·C2.`
+      },
+      {
+        id: `q8`,
+        scenario: `CA K, contesting Central Council elections of ICAI, engages his articled assistant for election campaigning during office hours.`,
+        question: `Which clause holds CA K guilty?`,
+        options: [
+          `First Schedule, Part III, Clause (3)`,
+          `First Schedule, Part IV, Clause (2) — Other Misconduct (Disrepute)`,
+          `Second Schedule, Part I, Clause (4)`,
+          `First Schedule, Part I, Clause (5)`
+        ],
+        answerIndex: 1,
+        explanation: `Using the services of articled assistants for personal/election work brings disrepute to the profession and is held as "Other Misconduct" under First Schedule, Part IV, Clause (2).`
+      },
+      {
+        id: `q9`,
+        scenario: `A CA firm enters into an agreement with its articled clerk to pay stipend on an annual basis (with interest for the delay) instead of monthly.`,
+        question: `Which clause and regulation are violated?`,
+        options: [
+          `Second Schedule, Part II, Clause (1) read with Regulation 48`,
+          `First Schedule, Part II, Clause (1) read with Regulation 47`,
+          `First Schedule, Part I, Clause (10) read with Regulation 192`,
+          `Not guilty because interest compensates for the delay`
+        ],
+        answerIndex: 0,
+        explanation: `Regulation 48 mandates monthly stipend payment to articled clerks and cannot be deferred even with interest. Contravening any Regulation triggers Second Schedule, Part II, Clause (1).`
+      },
+      {
+        id: `q10`,
+        scenario: `A Chartered Accountant in practice is convicted by a criminal court for an offence punishable with imprisonment for a term of 9 months.`,
+        question: `Under which Schedule and Part is this classified?`,
+        options: [
+          `First Schedule, Part IV, Clause (1)`,
+          `Second Schedule, Part III, Clause (1)`,
+          `Second Schedule, Part II, Clause (4)`,
+          `First Schedule, Part III, Clause (2)`
+        ],
+        answerIndex: 1,
+        explanation: `Imprisonment for a term NOT exceeding 6 months falls under First Schedule, Part IV, Clause (1). Imprisonment EXCEEDING 6 months (here, 9 months) falls under Second Schedule, Part III, Clause (1).`
+      },
+      {
+        id: `q11`,
+        scenario: `A CA in practice uses a visiting card describing himself as "CA. A. Sharma, Chartered Accountant & Tax Consultant".`,
+        question: `Which clause is violated?`,
+        options: [
+          `First Schedule, Part I, Clause (7)`,
+          `First Schedule, Part I, Clause (8)`,
+          `Second Schedule, Part I, Clause (3)`,
+          `First Schedule, Part III, Clause (1)`
+        ],
+        answerIndex: 0,
+        explanation: `Under S1·P1·C7 (along with Section 7 of the CA Act), a CA in practice cannot use any designation or expression other than "Chartered Accountant" (such as "Tax Consultant") on visiting cards, letterheads, or signboards.`
+      },
+      {
+        id: `q12`,
+        scenario: `After being validly appointed as statutory auditor of XYZ Ltd., CA M accepts bookkeeping and accounting system implementation services prohibited under Section 144 of the Companies Act, 2013.`,
+        question: `Which clause specifically targets post-appointment contravention of Companies Act, 2013?`,
+        options: [
+          `First Schedule, Part I, Clause (9)`,
+          `Second Schedule, Part II, Clause (5)`,
+          `First Schedule, Part I, Clause (11)`,
+          `Second Schedule, Part I, Clause (10)`
+        ],
+        answerIndex: 1,
+        explanation: `Pre-appointment checking of Sec. 139–141 is S1·P1·C9. Acting as auditor in contravention of the Companies Act, 2013 (e.g., providing prohibited Sec. 144 services post-appointment) is Second Schedule, Part II, Clause (5).`
+      }
+    ];
+
+    // Study state shared with the hub sync engine.
+    let appState = {
+      mode: `ledger`,
+      partFilter: `all`,
+      statusFilter: `all`,
+      searchQuery: ``,
+      blurProvision: false,
+      blurTrigger: false,
+      masteredIds: [],
+      flaggedIds: [],
+      quizAnswers: {} // { qId: chosenIndex }
+    };
+
+    let fcDeck = [];
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let quizIndex = 0;
+
+    const cacheKey = "ca_hub_sync_professional-ethics";
+
+    window.getCustomStateForSync = () => {
+      const { mode, partFilter, statusFilter, masteredIds, flaggedIds, quizAnswers } = appState;
+      return { mode, partFilter, statusFilter, masteredIds, flaggedIds, quizAnswers };
+    };
+
+    function saveAppState() {
+      const customState = window.getCustomStateForSync();
+      try {
+        const cached = JSON.parse(localStorage.getItem(cacheKey)) || {};
+        localStorage.setItem(cacheKey, JSON.stringify({ ...cached, customState }));
+      } catch (error) {
+        console.warn("Could not save ethics progress locally", error);
+      }
+      window.syncEngine?.syncCustomState(customState);
+    }
+
+    function restoreAppState(saved) {
+      if (!saved || !Array.isArray(saved.masteredIds) ||
+          JSON.stringify(saved) === JSON.stringify(window.getCustomStateForSync())) return false;
+
+      appState.mode = saved.mode || "ledger";
+      appState.partFilter = saved.partFilter || "all";
+      appState.statusFilter = saved.statusFilter || "all";
+      appState.masteredIds = saved.masteredIds;
+      appState.flaggedIds = saved.flaggedIds || [];
+      appState.quizAnswers = saved.quizAnswers || {};
+      return true;
+    }
+
+    function renderAppState() {
+      document.getElementById("status-filter").value = appState.statusFilter;
+      renderPartPills();
+      updateKPIs();
+      rebuildFlashcardDeck();
+      switchMode(appState.mode, true);
+      renderQuiz();
+    }
+
+    window.onRemoteCustomStateReceived = saved => {
+      if (restoreAppState(saved)) renderAppState();
+    };
+
+    try {
+      restoreAppState(JSON.parse(localStorage.getItem(cacheKey))?.customState);
+    } catch (error) {
+      console.warn("Could not load ethics progress", error);
+    }
+    let highlightRefreshQueued = false;
+    renderAppState();
+
+    function refreshIcons() {
+      if (!highlightRefreshQueued && window.syncEngine?.pageData.highlights?.length) {
+        highlightRefreshQueued = true;
+        queueMicrotask(() => {
+          highlightRefreshQueued = false;
+          window.syncEngine.renderStoredHighlights(window.syncEngine.pageData.highlights);
+        });
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function updateKPIs() {
+      const total = CLAUSES_DATA.length;
+      const masteredCount = appState.masteredIds.length;
+      const flaggedCount = appState.flaggedIds.length;
+      const pct = Math.round((masteredCount / total) * 100);
+
+      const s1Mastered = CLAUSES_DATA.filter(c => c.schedule === 1 && appState.masteredIds.includes(c.id)).length;
+      const s2Mastered = CLAUSES_DATA.filter(c => c.schedule === 2 && appState.masteredIds.includes(c.id)).length;
+
+      const elMastered = document.getElementById(`kpi-mastered`);
+      const elPct = document.getElementById(`kpi-mastered-pct`);
+      const elBar = document.getElementById(`kpi-progress-bar`);
+      const elS1 = document.getElementById(`kpi-s1`);
+      const elS2 = document.getElementById(`kpi-s2`);
+
+      if (elMastered) elMastered.textContent = `${masteredCount} / ${total}`;
+      if (elPct) elPct.textContent = `${pct}% complete · ${flaggedCount} flagged`;
+      if (elBar) elBar.style.width = `${pct}%`;
+      if (elS1) elS1.textContent = `${s1Mastered} / 19`;
+      if (elS2) elS2.textContent = `${s2Mastered} / 16`;
+    }
+
+    function toggleStoryline() {
+      const grid = document.getElementById(`storyline-grid`);
+      const btn = document.getElementById(`btn-toggle-storyline`);
+      const txt = document.getElementById(`storyline-btn-text`);
+      if (!grid || !btn || !txt) return;
+      const isHidden = grid.classList.toggle(`hidden`);
+      btn.setAttribute(`aria-expanded`, isHidden ? `false` : `true`);
+      txt.textContent = isHidden ? `Expand Chains` : `Collapse Chains`;
+    }
+
+    function switchMode(mode, skipSave) {
+      appState.mode = mode;
+      const modes = [`ledger`, `flashcards`, `matrix`, `quiz`];
+      modes.forEach(m => {
+        const tab = document.getElementById(`tab-${m}`);
+        const panel = document.getElementById(`panel-${m}`);
+        if (tab) tab.setAttribute(`aria-selected`, m === mode ? `true` : `false`);
+        if (panel) panel.classList.toggle(`hidden`, m !== mode);
+      });
+
+      if (mode === `ledger`) renderLedger();
+      if (mode === `flashcards`) renderFlashcard();
+      if (mode === `quiz`) renderQuiz();
+      refreshIcons();
+      if (!skipSave) saveAppState();
+    }
+
+    function renderPartPills() {
+      const container = document.getElementById(`part-filter-pills`);
+      if (!container) return;
+
+      const pills = [
+        { id: `all`, label: `All Parts (35)` },
+        ...PARTS_META.map(p => ({ id: p.id, label: p.label }))
+      ];
+
+      container.innerHTML = pills.map(p => {
+        const activeClass = appState.partFilter === p.id ? `active` : ``;
+        return `<button type="button" class="part-pill ${activeClass}" onclick="setPartFilter('${p.id}')">${p.label}</button>`;
+      }).join(``);
+    }
+
+    function setPartFilter(partId) {
+      appState.partFilter = partId;
+      renderPartPills();
+      renderLedger();
+      saveAppState();
+    }
+
+    function onSearchChange(val) {
+      appState.searchQuery = val.trim().toLowerCase();
+      renderLedger();
+    }
+
+    function onStatusFilterChange(val) {
+      appState.statusFilter = val;
+      renderLedger();
+      saveAppState();
+    }
+
+    function toggleBlurProvision() {
+      appState.blurProvision = !appState.blurProvision;
+      const btn = document.getElementById(`btn-blur-provision`);
+      if (btn) btn.setAttribute(`aria-pressed`, appState.blurProvision ? `true` : `false`);
+      renderLedger();
+    }
+
+    function toggleBlurTrigger() {
+      appState.blurTrigger = !appState.blurTrigger;
+      const btn = document.getElementById(`btn-blur-trigger`);
+      if (btn) btn.setAttribute(`aria-pressed`, appState.blurTrigger ? `true` : `false`);
+      renderLedger();
+    }
+
+    function toggleMastered(clauseId) {
+      const idx = appState.masteredIds.indexOf(clauseId);
+      if (idx === -1) {
+        appState.masteredIds.push(clauseId);
+      } else {
+        appState.masteredIds.splice(idx, 1);
+      }
+      updateKPIs();
+      if (appState.mode === `ledger`) renderLedger();
+      if (appState.mode === `flashcards`) renderFlashcard();
+      saveAppState();
+    }
+
+    function toggleFlagged(clauseId) {
+      const idx = appState.flaggedIds.indexOf(clauseId);
+      if (idx === -1) {
+        appState.flaggedIds.push(clauseId);
+      } else {
+        appState.flaggedIds.splice(idx, 1);
+      }
+      updateKPIs();
+      if (appState.mode === `ledger`) renderLedger();
+      if (appState.mode === `flashcards`) renderFlashcard();
+      saveAppState();
+    }
+
+    function revealClauseText(clauseId) {
+      const wrap = document.getElementById(`prov-${clauseId}`);
+      if (wrap) wrap.classList.toggle(`revealed`);
+    }
+
+    function revealTriggerText(clauseId) {
+      const box = document.getElementById(`trig-${clauseId}`);
+      if (box) box.classList.toggle(`revealed`);
+    }
+
+    function toggleDrawer(clauseId) {
+      const drawer = document.getElementById(`drawer-${clauseId}`);
+      const btn = document.getElementById(`drawer-btn-${clauseId}`);
+      if (!drawer || !btn) return;
+      const isHidden = drawer.classList.toggle(`hidden`);
+      btn.setAttribute(`aria-expanded`, isHidden ? `false` : `true`);
+    }
+
+    function jumpToClause(clauseId) {
+      appState.partFilter = `all`;
+      appState.statusFilter = `all`;
+      appState.searchQuery = ``;
+      const searchEl = document.getElementById(`search-input`);
+      const statusEl = document.getElementById(`status-filter`);
+      if (searchEl) searchEl.value = ``;
+      if (statusEl) statusEl.value = `all`;
+      renderPartPills();
+      switchMode(`ledger`, true);
+
+      const card = document.getElementById(`card-${clauseId}`);
+      if (card) {
+        card.classList.add(`is-highlighted`);
+        card.scrollIntoView({ behavior: `smooth`, block: `center` });
+        setTimeout(() => {
+          card.classList.remove(`is-highlighted`);
+        }, 1800);
+      }
+    }
+
+    function getFilteredClauses() {
+      return CLAUSES_DATA.filter(c => {
+        if (appState.partFilter !== `all` && c.partId !== appState.partFilter) return false;
+        const isMastered = appState.masteredIds.includes(c.id);
+        const isFlagged = appState.flaggedIds.includes(c.id);
+        if (appState.statusFilter === `mastered` && !isMastered) return false;
+        if (appState.statusFilter === `unmastered` && isMastered) return false;
+        if (appState.statusFilter === `flagged` && !isFlagged) return false;
+
+        if (appState.searchQuery) {
+          const haystack = [
+            c.code, c.title, c.trigger, c.provision, c.exceptions, c.trap, c.scope,
+            ...c.keywords
+          ].join(` `).toLowerCase();
+          if (!haystack.includes(appState.searchQuery)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderLedger() {
+      const container = document.getElementById(`ledger-container`);
+      if (!container) return;
+
+      const filtered = getFilteredClauses();
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <h3 style="font-family:var(--font-headline); margin:0;">No clauses match the current filters</h3>
+            <p style="margin:0; color:var(--on-surface-variant);">Try clearing the search query or switching the mastery status filter back to All Clauses.</p>
+            <div>
+              <button type="button" class="btn btn-secondary" onclick="clearLedgerFilters()">Reset Ledger Filters</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const htmlParts = PARTS_META.map(part => {
+        const partClauses = filtered.filter(c => c.partId === part.id);
+        if (partClauses.length === 0) return ``;
+
+        const allInPart = CLAUSES_DATA.filter(c => c.partId === part.id);
+        const masteredInPart = allInPart.filter(c => appState.masteredIds.includes(c.id)).length;
+
+        const cardsHtml = partClauses.map(c => {
+          const isMastered = appState.masteredIds.includes(c.id);
+          const isFlagged = appState.flaggedIds.includes(c.id);
+          const blurProvClass = appState.blurProvision ? `is-blurred` : ``;
+          const blurTrigClass = appState.blurTrigger ? `is-hidden-recall` : ``;
+
+          const kwHtml = c.keywords.map(k => `<span class="kw-chip">${k}</span>`).join(``);
+          const linksHtml = c.links.map(linkId => {
+            const target = CLAUSES_DATA.find(x => x.id === linkId);
+            if (!target) return ``;
+            return `<button type="button" class="interlink-btn" onclick="jumpToClause('${target.id}')">${target.code} &middot; ${target.title.split(` `).slice(0, 3).join(` `)}&hellip;</button>`;
+          }).join(``);
+
+          return `
+            <article class="clause-card ${isMastered ? `is-mastered` : ``}" id="card-${c.id}">
+              <div class="clause-top">
+                <div class="clause-badges">
+                  <span class="code-stamp">${c.code}</span>
+                  <span class="scope-stamp">${c.scope}</span>
+                </div>
+                <div class="clause-actions">
+                  <button type="button" class="btn-subtle ${isFlagged ? `active-flag` : ``}" aria-pressed="${isFlagged}" aria-label="Flag ${c.code} for review" onclick="toggleFlagged('${c.id}')">
+                    <i data-lucide="bookmark" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" class="btn-subtle ${isMastered ? `active-master` : ``}" aria-pressed="${isMastered}" onclick="toggleMastered('${c.id}')">
+                    <i data-lucide="check" aria-hidden="true"></i>
+                    <span>${isMastered ? `Mastered` : `Mark`}</span>
+                  </button>
+                </div>
+              </div>
+
+              <h3 class="clause-title">${c.title}</h3>
+
+              <div class="trigger-box ${blurTrigClass}" id="trig-${c.id}" onclick="revealTriggerText('${c.id}')" title="Click to toggle memory trigger">
+                <span class="trigger-label">Memory Trigger</span>
+                <span>${c.trigger}</span>
+              </div>
+
+              <div class="keywords-row">${kwHtml}</div>
+
+              <div class="provision-wrap ${blurProvClass}" id="prov-${c.id}">
+                <p class="provision-text">${c.provision}</p>
+                ${appState.blurProvision ? `
+                  <button type="button" class="reveal-btn" onclick="revealClauseText('${c.id}')">
+                    <i data-lucide="eye" aria-hidden="true"></i>
+                    <span>Reveal / Hide Provision</span>
+                  </button>
+                ` : ``}
+              </div>
+
+              <button type="button" class="details-toggle" id="drawer-btn-${c.id}" aria-expanded="false" onclick="toggleDrawer('${c.id}')">
+                <span>Exceptions, Exam Traps &amp; Interlinks</span>
+                <i data-lucide="chevron-down" aria-hidden="true"></i>
+              </button>
+
+              <div class="details-drawer hidden" id="drawer-${c.id}">
+                <div>
+                  <p class="drawer-heading">Permitted Exceptions / Provisos</p>
+                  <p class="drawer-body">${c.exceptions}</p>
+                </div>
+                <div>
+                  <p class="drawer-heading">Exam Case &amp; Trap Note</p>
+                  <p class="drawer-body">${c.trap}</p>
+                </div>
+                ${linksHtml ? `
+                  <div>
+                    <p class="drawer-heading">Interlinked Clauses</p>
+                    <div class="interlink-list">${linksHtml}</div>
+                  </div>
+                ` : ``}
+              </div>
+            </article>
+          `;
+        }).join(``);
+
+        return `
+          <section class="part-section" id="section-${part.id}">
+            <header class="section-head">
+              <div class="section-head-left">
+                <span class="section-kicker">Schedule ${part.schedule} &middot; Part ${part.part}</span>
+                <h2>${part.title}</h2>
+                <p class="section-subtitle">${part.subtitle}</p>
+              </div>
+              <span class="section-counter">${masteredInPart} / ${allInPart.length} Mastered</span>
+            </header>
+            <div class="card-grid">${cardsHtml}</div>
+          </section>
+        `;
+      }).join(``);
+
+      container.innerHTML = htmlParts;
+      refreshIcons();
+    }
+
+    function clearLedgerFilters() {
+      appState.partFilter = `all`;
+      appState.statusFilter = `all`;
+      appState.searchQuery = ``;
+      const searchEl = document.getElementById(`search-input`);
+      const statusEl = document.getElementById(`status-filter`);
+      if (searchEl) searchEl.value = ``;
+      if (statusEl) statusEl.value = `all`;
+      renderPartPills();
+      renderLedger();
+      saveAppState();
+    }
+
+    // FLASHCARD MODE
+    function rebuildFlashcardDeck() {
+      const sel = document.getElementById(`fc-deck-select`);
+      const scope = sel ? sel.value : `all`;
+      fcDeck = CLAUSES_DATA.filter(c => {
+        if (scope === `S1`) return c.schedule === 1;
+        if (scope === `S2`) return c.schedule === 2;
+        if (scope === `S1-P1`) return c.partId === `S1-P1`;
+        if (scope === `S2-P1`) return c.partId === `S2-P1`;
+        if (scope === `unmastered`) return !appState.masteredIds.includes(c.id);
+        if (scope === `flagged`) return appState.flaggedIds.includes(c.id);
+        return true;
+      });
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = fcDeck[i];
+        fcDeck[i] = fcDeck[j];
+        fcDeck[j] = tmp;
+      }
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      renderFlashcard();
+    }
+
+    function moveFlashcard(delta) {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex + delta + fcDeck.length) % fcDeck.length;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      const wrap = document.getElementById(`flashcard-stage-wrap`);
+      if (!wrap) return;
+
+      if (fcDeck.length === 0) {
+        wrap.innerHTML = `
+          <div class="empty-state">
+            <h3 style="font-family:var(--font-headline); margin:0;">No cards in this deck filter</h3>
+            <p style="margin:0; color:var(--on-surface-variant);">All clauses in this selection are either mastered or none are flagged yet. Switch deck scope above to continue practicing.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const c = fcDeck[fcIndex];
+      const dirEl = document.getElementById(`fc-prompt-dir`);
+      const dir = dirEl ? dirEl.value : `code-to-rule`;
+      const isMastered = appState.masteredIds.includes(c.id);
+      const isFlagged = appState.flaggedIds.includes(c.id);
+
+      const frontPrompt = dir === `code-to-rule`
+        ? `<span class="code-stamp" style="font-size:0.9rem;">${c.code}</span>
+           <p class="flashcard-front-prompt">${c.scope}: Recall the provision, memory trigger, and exceptions for <strong>${c.code}</strong>.</p>`
+        : `<span class="scope-stamp">${c.scope}</span>
+           <p class="flashcard-front-prompt">${c.provision}</p>
+           <p style="margin:0; color:var(--on-surface-variant); font-size:0.875rem;">Identify the exact Schedule, Part, and Clause number.</p>`;
+
+      const answerHtml = fcFlipped ? `
+        <div class="flashcard-answer-panel">
+          <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs); align-items:center;">
+            <span class="code-stamp">${c.code}</span>
+            <strong style="font-family:var(--font-headline); font-size:1.1rem;">${c.title}</strong>
+          </div>
+          <div class="trigger-box">
+            <span class="trigger-label">Memory Trigger</span>
+            <span>${c.trigger}</span>
+          </div>
+          <p style="margin:0; font-size:0.9375rem;">${c.provision}</p>
+          <div>
+            <p class="drawer-heading">Exceptions &amp; Exam Trap</p>
+            <p class="drawer-body">${c.exceptions} — <em>Trap:</em> ${c.trap}</p>
+          </div>
+        </div>
+      ` : ``;
+
+      wrap.innerHTML = `
+        <article class="flashcard-stage">
+          <div class="flashcard-meta">
+            <span class="section-counter">Card ${fcIndex + 1} of ${fcDeck.length}</span>
+            <div class="clause-actions">
+              <button type="button" class="btn-subtle ${isFlagged ? `active-flag` : ``}" onclick="toggleFlagged('${c.id}')">
+                <i data-lucide="bookmark" aria-hidden="true"></i>
+                <span>${isFlagged ? `Flagged` : `Flag`}</span>
+              </button>
+              <button type="button" class="btn-subtle ${isMastered ? `active-master` : ``}" onclick="toggleMastered('${c.id}')">
+                <i data-lucide="check" aria-hidden="true"></i>
+                <span>${isMastered ? `Mastered` : `Mark Mastered`}</span>
+              </button>
+            </div>
+          </div>
+
+          <div>${frontPrompt}</div>
+
+          ${answerHtml}
+
+          <div class="flashcard-actions">
+            <div class="flashcard-nav-group">
+              <button type="button" class="btn btn-secondary" onclick="moveFlashcard(-1)">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                <span>Previous</span>
+              </button>
+              <button type="button" class="btn btn-primary" onclick="flipFlashcard()">
+                <i data-lucide="repeat" aria-hidden="true"></i>
+                <span>${fcFlipped ? `Hide Answer` : `Reveal Answer`}</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="moveFlashcard(1)">
+                <span>Next Card</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <span style="font-size:0.8rem; color:var(--on-surface-variant);">Keywords: ${c.keywords.join(` · `)}</span>
+          </div>
+        </article>
+      `;
+      refreshIcons();
+    }
+
+    // QUIZ MODE
+    function renderQuiz() {
+      const stage = document.getElementById(`quiz-stage`);
+      const scoreLine = document.getElementById(`quiz-score-line`);
+      if (!stage) return;
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(q => {
+        if (appState.quizAnswers[q.id] === q.answerIndex) correctCount++;
+      });
+
+      if (scoreLine) {
+        scoreLine.textContent = `Score: ${correctCount} / ${answeredCount} answered (${QUIZ_QUESTIONS.length} total scenarios)`;
+      }
+
+      const q = QUIZ_QUESTIONS[quizIndex];
+      const chosen = appState.quizAnswers[q.id];
+      const hasAnswered = chosen !== undefined;
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        let cls = `quiz-opt`;
+        if (hasAnswered) {
+          if (idx === q.answerIndex) cls += ` correct`;
+          else if (idx === chosen) cls += ` wrong`;
+        }
+        return `
+          <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuiz('${q.id}', ${idx})">
+            <span class="mono-cell">${String.fromCharCode(65 + idx)}.</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      const feedbackHtml = hasAnswered ? `
+        <div class="quiz-feedback ${chosen === q.answerIndex ? `is-correct` : `is-wrong`}">
+          <strong>${chosen === q.answerIndex ? `Correct.` : `Review needed.`}</strong> ${q.explanation}
+        </div>
+      ` : ``;
+
+      stage.innerHTML = `
+        <article class="quiz-card">
+          <div class="flashcard-meta">
+            <span class="code-stamp">Scenario ${quizIndex + 1} of ${QUIZ_QUESTIONS.length}</span>
+            <span class="section-counter">${answeredCount} / ${QUIZ_QUESTIONS.length} completed</span>
+          </div>
+          <p style="margin:0; font-size:1rem; line-height:1.6; color:var(--on-surface);">${q.scenario}</p>
+          <h3 style="font-family:var(--font-headline); font-weight:700; font-size:var(--subhead-size); margin:0;">${q.question}</h3>
+          <div class="quiz-options">${optionsHtml}</div>
+          ${feedbackHtml}
+          <div class="flashcard-actions">
+            <div class="flashcard-nav-group">
+              <button type="button" class="btn btn-secondary" onclick="moveQuiz(-1)">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                <span>Previous</span>
+              </button>
+              <button type="button" class="btn btn-primary" onclick="moveQuiz(1)">
+                <span>Next Scenario</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+      refreshIcons();
+    }
+
+    function answerQuiz(qId, idx) {
+      appState.quizAnswers[qId] = idx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function moveQuiz(delta) {
+      quizIndex = (quizIndex + delta + QUIZ_QUESTIONS.length) % QUIZ_QUESTIONS.length;
+      renderQuiz();
+    }
+
+    function restartQuiz() {
+      appState.quizAnswers = {};
+      quizIndex = 0;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`armed`);
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Confirm Reset?`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`armed`);
+            if (span) span.textContent = `Reset Mastery`;
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`armed`);
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Reset Mastery`;
+
+      appState.masteredIds = [];
+      appState.flaggedIds = [];
+      appState.quizAnswers = {};
+      updateKPIs();
+      renderLedger();
+      rebuildFlashcardDeck();
+      renderQuiz();
+      saveAppState();
+    }
+
+    function exportRevisionSheet() {
+      const lines = [
+        `CHARTERED ACCOUNTANTS ACT, 1949 — SCHEDULES I & II REVISION LEDGER`,
+        `Mastered: ${appState.masteredIds.length} / ${CLAUSES_DATA.length} | Flagged: ${appState.flaggedIds.length}`,
+        `====================================================================`,
+        ``
+      ];
+
+      PARTS_META.forEach(part => {
+        lines.push(`${part.title.toUpperCase()} (${part.subtitle})`);
+        lines.push(`--------------------------------------------------------------------`);
+        const items = CLAUSES_DATA.filter(c => c.partId === part.id);
+        items.forEach(c => {
+          const status = appState.masteredIds.includes(c.id) ? `[MASTERED]` : `[REVIEW]`;
+          const flag = appState.flaggedIds.includes(c.id) ? ` [FLAGGED]` : ``;
+          lines.push(`${c.code} ${status}${flag} — ${c.title}`);
+          lines.push(`  Trigger: ${c.trigger}`);
+          lines.push(`  Provision: ${c.provision}`);
+          lines.push(`  Exceptions: ${c.exceptions}`);
+          lines.push(``);
+        });
+      });
+
+      const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "CA_Act_1949_Schedules_I_II_Notes.txt";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.addEventListener("DOMContentLoaded", refreshIcons, { once: true });
+  </script>
+</body>
+</html>
