@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en" data-mode="light" data-theme="theme-paper"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Professional Ethics — Rapid Memory Cards</title><link rel="stylesheet" href="./theme-engine.css"><style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg-canvas,#f5f7fb);color:var(--text-primary,#182333);font-family:var(--font-current,system-ui,sans-serif);line-height:1.55}main{max-width:900px;margin:auto;padding:20px 16px 48px}h1{font-size:clamp(1.35rem,4vw,2rem);line-height:1.2;margin:10px 0}h2{font-size:1.15rem}p{margin:8px 0}small,.muted{color:var(--text-secondary,#526174)}a{color:var(--accent,#245db1)}button,select,input{font:inherit;color:inherit;background:var(--bg-card,#fff);border:1px solid var(--border,#ccd5e0);border-radius:8px;padding:9px 12px}button{cursor:pointer}button:hover,button:focus-visible{outline:2px solid var(--accent,#245db1);outline-offset:2px}button[aria-pressed=true],.primary{background:var(--accent-soft,#dbeafe);border-color:var(--accent,#245db1);font-weight:700}button:disabled{opacity:.45;cursor:default}.panel,article,details{background:var(--bg-card,#fff);border:1px solid var(--border,#ccd5e0);border-radius:14px;padding:16px;margin:12px 0}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{min-width:0}.row label{font-size:.85rem;display:grid;gap:4px;flex:1;min-width:135px}.spread{justify-content:space-between}.bar{height:8px;border-radius:8px;background:var(--bg-elevated,#e0e6ed);overflow:hidden}.bar span{height:100%;display:block;background:var(--accent,#245db1);transition:width .2s}.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.map button{font-size:.83rem;text-align:left}.map button.known{border:2px solid #16834b}.map button.review{border:2px solid #b97713}.map button.current{outline:2px solid var(--accent,#245db1);outline-offset:1px}.cardface{min-height:280px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;cursor:pointer}.cardface.answer{align-items:stretch;text-align:left;justify-content:flex-start}.code{font-size:clamp(1.7rem,5vw,2.7rem);font-weight:800;color:var(--accent,#245db1)}.answer .code{font-size:1rem}.block{border-left:3px solid var(--accent,#245db1);padding:8px 12px;background:var(--bg-elevated,#edf2f8);border-radius:4px}.block strong{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}.trap{border-left-color:#b97713}.tag{font-size:.8rem;border:1px solid var(--border,#ccd5e0);border-radius:20px;padding:3px 9px}.nav button{flex:1}.hidden,[hidden]{display:none!important}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{padding:8px;border-bottom:1px solid var(--border,#ccd5e0);text-align:left;vertical-align:top}th{position:sticky;top:0;background:var(--bg-card,#fff)}.good{font-weight:700;color:light-dark(#16703f,#8ee6aa)}.bad{font-weight:700;color:light-dark(#b42318,#ffb0ac)}.warn{font-weight:700;color:light-dark(#855400,#f7cf85)}summary{cursor:pointer;font-weight:700}footer{font-size:.8rem;color:var(--text-secondary,#526174)}@media(max-width:500px){main{padding:12px} .panel,article{padding:12px}.cardface{min-height:240px}.map{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><main>
+<header><a href="index.html">Study Hub</a> · <a href="professional-ethics.html">Full Ethics ledger</a><h1>Professional Ethics — Rapid Memory Cards</h1><p class="muted">35 clauses · 2 schedules · 7 parts · CA Final Audit</p></header>
+<section class="panel"><div class="row spread"><strong id="total">0 / 35 mastered</strong><small id="reviewCount"></small></div><div class="bar" role="progressbar" aria-label="Mastery progress" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0" id="progressbar"><span id="fill"></span></div><div id="partSummary" class="row" style="margin-top:10px"></div><p class="muted"><small>Progress is saved on this browser for this rapid deck, independently of the full ledger.</small></p></section>
+<section class="panel"><div class="row"><label>Schedule / part<select id="scope"><option value="all">All 35 clauses</option><option value="S1">First Schedule (19)</option><option value="S2">Second Schedule (16)</option></select></label><label>Study status<select id="status"><option value="all">All statuses</option><option value="new">Not mastered</option><option value="review">Needs review</option><option value="known">Mastered</option></select></label><label>Recall direction<select id="direction"><option value="code">Code → provision</option><option value="rule">Provision → code</option></select></label></div><div class="row" style="margin-top:12px"><button id="cardsBtn" aria-pressed="true">Memory cards</button><button id="sheetBtn" aria-pressed="false">All clauses sheet</button><button id="shuffle">Shuffle</button><button id="resume">Resume last</button></div><label style="display:block;margin-top:12px">Find provision or clause <input id="search" type="search" placeholder="e.g. C2, confidentiality, 53A" style="width:100%"></label></section>
+<section id="cardView"><div class="row spread"><small id="position"></small><small id="cardStatus"></small></div><article id="face" class="cardface" tabindex="0" role="button" aria-label="Reveal answer"></article><div class="row nav"><button id="prev">← Prev</button><button id="flip" class="primary">Reveal</button><button id="next">Next →</button></div><div class="row nav" style="margin-top:10px"><button id="again">↻ Needs review</button><button id="known">✓ Mastered</button><button id="clear">Clear status</button></div><p class="muted"><small>Keyboard: Space to reveal · Left / Right to navigate. Rate after recalling.</small></p></section>
+<section id="sheet" hidden></section>
+<details open><summary>Clause tracker — jump directly to any provision</summary><p class="muted"><small>✓ Mastered · ↻ Needs review · ○ Unrated. Tracker includes all 35 clauses.</small></p><div id="map" class="map"></div></details>
+<details><summary>C2 / C3 / C4 — permitted and prohibited comparison</summary><p><b>2 = Pay OUT · 3 = Receive IN · 4 = Become partners</b></p><div class="tablewrap"><table><thead><tr><th>Person / qualification</th><th>C2 Pay</th><th>C3 Receive</th><th>C4 Partner</th></tr></thead><tbody id="comparison"></tbody></table></div><p><b>C2 special:</b> Partner, retired partner and legal representative of deceased partner; partnership deed may allow a share. Deceased sole proprietor goodwill: lump sum, instalments allowed, normally within one year with Council permission; not a share of future profits.</p><p><b>C3:</b> Referral fees between practising CAs permitted.</p><p><b>C4:</b> Reg. 53B omits MBA; the supplied Hemant Somani notes flag a contrary interpretation via Reg. 53A(3). Prefer the explicit 53B position for revision and explain the ambiguity if examined. Advocates: other regulator must also permit multidisciplinary partnership. CA Act permission does not override other professional restrictions.</p></details>
+<details><summary>Reset rapid-deck progress</summary><p>This resets only this page’s ratings and resume position, not the main ledger.</p><button id="reset">Reset this deck</button></details>
+<footer>Source: existing Professional Ethics ledger (all 35 clauses); C2–C4 clarification from CA Hemant Somani May 2027 notes, printed pp. 19.23–19.25. Condensed study material; check applicable ICAI amendments before the examination.</footer>
+</main><script>
+const CLAUSES_DATA = [
+      // FIRST SCHEDULE — PART I (1-12)
+      {
+        id: `S1-P1-C1`, schedule: 1, part: 1, clause: 1, code: `S1 · P1 · C1`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Allowing Any Person to Practice in Member's Name`,
+        trigger: `"1 = Practice in My Name" — Only another CAip who is Partner or Employee.`,
+        keywords: [`Practice in name`, `CAip + Partner`, `CAip + Employee`],
+        provision: `A Chartered Accountant in practice is deemed guilty of professional misconduct if he allows any person to practice in his name as a Chartered Accountant, unless such other person is also a Chartered Accountant in practice and is in partnership with or employed by him.`,
+        exceptions: `Permitted ONLY when both conditions are met: (1) the other person is a member of ICAI holding a Certificate of Practice (CAip), AND (2) that person is either a partner in the firm or an employee of the member.`,
+        trap: `CA Pant allowed CA Sant (newly qualified CA with COP) to sit in his office for 6 months, render independent tax consultancy to firm clients, and appear before authorities without salary or partnership share — Guilty under S1·P1·C1.`,
+        links: [`S1-P1-C12`, `S2-P1-C2`]
+      },
+      {
+        id: `S1-P1-C2`, schedule: 1, part: 1, clause: 2, code: `S1 · P1 · C2`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Sharing Fees, Commission, or Brokerage`,
+        trigger: `"2 = Do / Give Share" — Sharing is NOT caring (unless Reg. 53A list).`,
+        keywords: [`Pays / allows`, `Share / Commission`, `Reg. 53A list`],
+        provision: `Deemed guilty if he pays or allows or agrees to pay or allow, directly or indirectly, any share, commission or brokerage in the fees or profits of his professional business to any person other than permitted persons.`,
+        exceptions: `Permitted to share with: (1) a member of ICAI (even non-practicing), (2) a partner, retired partner, or legal representative of a deceased partner, or (3) members of prescribed professional bodies / qualifications under Reg. 53A: CS (ICSI), CMA (ICMAI), Advocate/LLB (Bar Council), Architect, Actuary, B.E./B.Tech, or recognized MBA.`,
+        trap: `Paying referral commission to a non-CA agent or unqualified person is misconduct. Notice that non-practicing ICAI members and MBA (under Reg. 53A) ARE allowed for fee sharing here, unlike partnership under Clause 4.`,
+        links: [`S1-P1-C3`, `S1-P1-C4`, `S1-P2-C1`]
+      },
+      {
+        id: `S1-P1-C3`, schedule: 1, part: 1, clause: 3, code: `S1 · P1 · C3`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Accepting Part of Profits of Non-Member's Work`,
+        trigger: `"3 = Take POP" — 2 gives share, 3 accepts Part of Profits.`,
+        keywords: [`Accepts POP`, `Non-member`, `Reg. 53A exception`],
+        provision: `Deemed guilty if he accepts or agrees to accept any part of the profits of the professional work of a person who is not a member of the Institute.`,
+        exceptions: `Nothing prohibits entering into profit-sharing or other similar arrangements with members of prescribed professional bodies or persons having prescribed qualifications under Reg. 53A (same list as Clause 2). Referral fees between practicing CAs are also permitted.`,
+        trap: `Receiving a percentage share of a property broker's or non-Reg. 53A consultant's fees/profits for referring a client triggers Clause 3.`,
+        links: [`S1-P1-C2`, `S1-P1-C4`, `S1-P2-C2`]
+      },
+      {
+        id: `S1-P1-C4`, schedule: 1, part: 1, clause: 4, code: `S1 · P1 · C4`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Entering into Partnership with Non-Permitted Persons`,
+        trigger: `"4 = Four-wall Partnership" — Same Reg. 53A list EXCEPT MBA.`,
+        keywords: [`Partnership`, `In/outside India`, `No MBA partner`],
+        provision: `Deemed guilty if he enters into partnership, in or outside India, with any person other than a CA in practice or permitted professionals.`,
+        exceptions: `Permitted partners: (1) CA in practice, (2) Member of prescribed professional body (CS, CMA, Advocate, Actuary, Architect, B.E./B.Tech — note MBA is excluded from Reg. 53B/Clause 4 partnership), (3) Person who but for residence abroad would qualify u/s 4(1)(v), or (4) Person whose qualifications are recognized by Central Government or Council for permitting such partnerships.`,
+        trap: `Becoming a partner with his brother in a commercial business violates both Clause 4 and Clause 11! Also, MBA is allowed for fee sharing (C2/C3) and Corporate Form of Practice (Ch. 17), NOT ordinary CA partnership under Clause 4.`,
+        links: [`S1-P1-C2`, `S1-P1-C3`, `S1-P1-C11`]
+      },
+      {
+        id: `S1-P1-C5`, schedule: 1, part: 1, clause: 5, code: `S1 · P1 · C5`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Securing Business through Prohibited Persons or Means`,
+        trigger: `"5 = Secure Business" — No touts, agents, or means not open to a CA.`,
+        keywords: [`Secures business`, `Non-employee/partner`, `Prohibited means`],
+        provision: `Deemed guilty if he secures, either through the services of a person who is not an employee of such Chartered Accountant or who is not his partner or by means which are not open to a Chartered Accountant, any professional business.`,
+        exceptions: `Proviso: Nothing herein shall prohibit any arrangement validly permitted in terms of Clauses (2), (3), and (4) of Part I.`,
+        trap: `Hiring a freelance marketing representative or paying an outsider to canvass audit engagements violates Clause 5 (and often Clause 6).`,
+        links: [`S1-P1-C2`, `S1-P1-C6`]
+      },
+      {
+        id: `S1-P1-C6`, schedule: 1, part: 1, clause: 6, code: `S1 · P1 · C6`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Soliciting Clients or Professional Work`,
+        trigger: `"6 = Solicit (Canvassing)" — No circular, ad, or asking audience to approach.`,
+        keywords: [`Solicits clients`, `Circular / Ad`, `Tender / Write-up`],
+        provision: `Deemed guilty if he solicits clients or professional work either directly or indirectly by circular, advertisement, personal communication or interview or by any other means.`,
+        exceptions: `Allowed: (1) Requesting/inviting work from another CA in practice, (2) Responding to tenders/enquiries per Council guidelines, (3) Dignified representation u/s 140(4)(iii) of Companies Act, 2013 expressing willingness to continue if re-appointed, (4) Advertisement via write-up/website/podcasts/CPE sponsorship strictly within Advertisement Guidelines, 2008.`,
+        trap: `Newspaper classified ad seeking partner/work with firm name & adjective expressions ("leading firm", "senior-most partner"), or CSR ad in firm name, or asking an audience to approach him for services — Guilty under Clauses 6 & 7.`,
+        links: [`S1-P1-C7`, `S1-P3-C3`]
+      },
+      {
+        id: `S1-P1-C7`, schedule: 1, part: 1, clause: 7, code: `S1 · P1 · C7`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Advertising Attainments or Using Other Designations`,
+        trigger: `"7 = Signboard & Designation" — Only "Chartered Accountant", never "Tax Consultant" or "CPA".`,
+        keywords: [`Designation`, `Visiting card / Letterhead`, `MoU bodies allowed`],
+        provision: `Deemed guilty if he advertises his professional attainments or services, or uses any designation or expressions other than "Chartered Accountant" on professional documents, visiting cards, letterheads or signboards.`,
+        exceptions: `Allowed: (1) University degrees established by law in India or recognized by CG (e.g., B.Com, M.Com, LLB), (2) Titles indicating membership of ICAI or another institution recognized by CG/Council (e.g., CA/CS/CMA prefixes, or foreign bodies with ICAI MoU like CAANZ, ICAN, MICPA, CPA Canada, CPA Australia, SAICA), (3) Write-up per Advertisement Guidelines.`,
+        trap: `Using "Tax Consultant" or initials "CPA" (without MoU context as disallowed initial) or "MP/MLA" on professional visiting cards is NOT permitted (also check Sec. 7 of CA Act).`,
+        links: [`S1-P1-C6`, `S1-P3-C3`]
+      },
+      {
+        id: `S1-P1-C8`, schedule: 1, part: 1, clause: 8, code: `S1 · P1 · C8`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Accepting Audit Without Communicating with Previous Auditor`,
+        trigger: `"8 = Communicate (Talk to previous mate in writing)" — Applies to ALL audits.`,
+        keywords: [`Written communication`, `All audit types`, `CA / 1932 Auditor`],
+        provision: `Deemed guilty if he accepts a position as auditor previously held by another Chartered Accountant or a certified auditor who has been issued a certificate under the Restricted Certificate Rules, 1932, without first communicating with him in writing.`,
+        exceptions: `Mandatory across ALL audits (statutory, tax, internal, concurrent). Does NOT apply if the previous assignment was held by a non-CA/non-certified auditor (e.g., an Engineer conducting internal audit). Positive proof of delivery (registered post/email acknowledgment) is essential.`,
+        trap: `Oral phone call or communicating AFTER accepting appointment is misconduct. Also check Council Guidelines Chapter VII (do not accept if undisputed audit fees of outgoing auditor remain unpaid, except sick unit) and Chapter VIII (unjustified removal).`,
+        links: [`S1-P1-C9`, `S2-P2-C1`]
+      },
+      {
+        id: `S1-P1-C9`, schedule: 1, part: 1, clause: 9, code: `S1 · P1 · C9`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Accepting Company Audit Without Checking Sec. 139, 140 & 141`,
+        trigger: `"9 = 139 (13-9!)" — Pre-appointment check of Sec. 139, 140 & 141.`,
+        keywords: [`Sec. 139 Appt`, `Sec. 140 Removal`, `Sec. 141 Disqual.`],
+        provision: `Deemed guilty if he accepts an appointment as auditor of a company without first ascertaining whether the requirements of Sections 139, 140, and 141 of the Companies Act, 2013 (or any other law pertaining to appointment of auditors) in respect of such appointment have been duly complied with.`,
+        exceptions: `No exception — incoming auditor must independently verify board/shareholder resolutions, special notice / retiring auditor representation (Sec. 140), and eligibility/disqualification (Sec. 141), rather than relying blindly on management's word.`,
+        trap: `Distinguish pre-appointment check (S1·P1·C9) from post-appointment Companies Act contraventions (S2·P2·C5) and attesting with substantial interest (S2·P1·C4).`,
+        links: [`S1-P1-C8`, `S2-P1-C4`, `S2-P2-C5`]
+      },
+      {
+        id: `S1-P1-C10`, schedule: 1, part: 1, clause: 10, code: `S1 · P1 · C10`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Charging Percentage-of-Profit or Contingent Fees`,
+        trigger: `"10 = 10% Contingent Fee" — Fees cannot depend on findings or profit %.`,
+        keywords: [`% of profits`, `Contingent on findings`, `Reg. 192 exceptions`],
+        provision: `Deemed guilty if he charges or offers to charge, accepts or offers to accept in respect of any professional employment fees which are based on a percentage of profits or which are contingent upon the findings or results of such employment, except as permitted under any regulations made under this Act.`,
+        exceptions: `Regulation 192 permits percentage/contingent fees in specific cases: receiver or liquidator (% of assets realized/distributed), auditor of a co-operative society (% of paid-up capital/working capital/income), valuer for direct taxes/duties, certain management consultancy services, or non-assurance services permitted under Reg. 192.`,
+        trap: `Charging 5% of tax refund recovered or 1% of bank loan sanctioned in an assurance/tax representation engagement outside Reg. 192 is guilty under Clause 10 (and Reg. 192 / S2·P2·C1).`,
+        links: [`S2-P2-C1`, `S1-P1-C2`]
+      },
+      {
+        id: `S1-P1-C11`, schedule: 1, part: 1, clause: 11, code: `S1 · P1 · C11`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Engaging in Any Other Business or Occupation`,
+        trigger: `"11 = 1 + 1 Occupation Barred" — Once a CAip, no second occupation without Council permission.`,
+        keywords: [`Other occupation`, `Reg. 190A`, `General vs Specific`],
+        provision: `Deemed guilty if he engages in any business or occupation other than the profession of Chartered Accountant unless permitted by the Council so to engage.`,
+        exceptions: `Proviso: Permitted to be a Director Simplicitor (not MD/WTD) of a company. General permission (Reg. 190A) includes: employment under CA/firm, part-time/full-time non-business concern employment, private tutorship/lecturing within prescribed hours, equity/currency/cash-settled commodity derivatives (personal capacity), Special Executive Magistrate, paper setter, family business with NO active management. Specific prior permission needed for MD/WTD or full-time lecturer.`,
+        trap: `Being Executive Chairman or MD/WTD without specific Council permission, or trading in non-cash-settled commodity derivatives, or becoming full-time college lecturer without permission — Guilty. Also note: if partner B becomes officer/MD of company, partner C must vacate audit u/s 141(4).`,
+        links: [`S1-P1-C4`, `S2-P2-C1`, `S2-P1-C4`]
+      },
+      {
+        id: `S1-P1-C12`, schedule: 1, part: 1, clause: 12, code: `S1 · P1 · C12`, partId: `S1-P1`, scope: `CA in Practice`,
+        title: `Allowing Non-Partner to Sign Financial Statements or Reports`,
+        trigger: `"12 = Sign (Partner Only)" — Employee CA CANNOT sign FS, BS, P&L, or Certificates.`,
+        keywords: [`Sign FS / BS / P&L`, `Partner only`, `No Employee / Staff`],
+        provision: `Deemed guilty if he allows a person not being a member of the Institute in practice, or a member not being his partner, to sign on his behalf or on behalf of his firm, any balance sheet, profit and loss account, report or financial statements.`,
+        exceptions: `Permitted ONLY to a member of ICAI in practice who is his partner. Routine operational correspondence (audit queries, cash verification memos, draft observation letters, attending GST proceedings as authorized representative) may be delegated to articles/staff/qualified assistants.`,
+        trap: `Giving Power of Attorney to an employee CA to sign FS/reports during foreign tour, or letting an assistant CA sign a Stock Certificate or Net Worth Certificate for a bank — Guilty under S1·P1·C12 (and S2·P2·C1).`,
+        links: [`S1-P1-C1`, `S2-P1-C2`, `S2-P2-C1`]
+      },
+
+      // FIRST SCHEDULE — PART II (1-2)
+      {
+        id: `S1-P2-C1`, schedule: 1, part: 2, clause: 1, code: `S1 · P2 · C1`, partId: `S1-P2`, scope: `CA in Service`,
+        title: `Paying Share of Employment Emoluments`,
+        trigger: `"Service C1 = Give Salary Share" — Cannot share salary with anyone (not even another CA).`,
+        keywords: [`CA in Service`, `Share emoluments`, `Absolute bar`],
+        provision: `A member of the Institute (in service) is deemed guilty of professional misconduct if he pays or allows or agrees to pay directly or indirectly to any person any share in the emoluments of the employment undertaken by him.`,
+        exceptions: `No exception (not even with another Chartered Accountant).`,
+        trap: `Mirror image of S1·P1·C2 (giving fees in practice), but stricter — an employed CA cannot share his salary/emoluments with any person.`,
+        links: [`S1-P1-C2`, `S1-P2-C2`]
+      },
+      {
+        id: `S1-P2-C2`, schedule: 1, part: 2, clause: 2, code: `S1 · P2 · C2`, partId: `S1-P2`, scope: `CA in Service`,
+        title: `Accepting Commission or Gratification from Employer's Agents`,
+        trigger: `"Service C2 = Take Kickback" — No cut from Lawyer, CA, Broker, Agent, or Customer of employer.`,
+        keywords: [`CA in Service`, `Referral fee`, `Commission / Gratification`],
+        provision: `Deemed guilty if he accepts or agrees to accept any part of fees, profits or gains from a lawyer, a Chartered Accountant or broker engaged by such company, firm or person or agent or customer of such company, firm or person by way of commission or gratification.`,
+        exceptions: `Placement agency commission received by an external agency is separate; an employed CA himself cannot receive referral fees or kickbacks from professionals/brokers engaged by his employer.`,
+        trap: `Mr. C (CA in employment) recommends a particular lawyer to his employer and receives a referral fee out of the professional fee paid by the employer — Guilty under S1·P2·C2.`,
+        links: [`S1-P1-C3`, `S1-P2-C1`]
+      },
+
+      // FIRST SCHEDULE — PART III (1-3)
+      {
+        id: `S1-P3-C1`, schedule: 1, part: 3, clause: 1, code: `S1 · P3 · C1`, partId: `S1-P3`, scope: `All Members`,
+        title: `Acting as Fellow Without Being a Fellow (FCA)`,
+        trigger: `"General C1 = Fake Fellow" — ACA posing as FCA.`,
+        keywords: [`Not a Fellow`, `Acts as FCA`, `ACA vs FCA`],
+        provision: `A member of the Institute, whether in practice or not, is deemed guilty of professional misconduct if not being a fellow of the Institute, he acts as a fellow of the Institute.`,
+        exceptions: `Must hold valid Fellowship (FCA) status granted by ICAI after completing requisite continuous practice/service years and fee formalities before using "FCA".`,
+        trap: `Printing "FCA" on letterheads or signing as a Fellow while still an Associate Member (ACA) violates S1·P3·C1.`,
+        links: [`S1-P1-C7`, `S2-P2-C1`]
+      },
+      {
+        id: `S1-P3-C2`, schedule: 1, part: 3, clause: 2, code: `S1 · P3 · C2`, partId: `S1-P3`, scope: `All Members`,
+        title: `Failing to Supply Information or Comply with ICAI Bodies`,
+        trigger: `"General C2 = Withholding Info / Non-Compliance with ICAI Authorities".`,
+        keywords: [`Fail to supply info`, `ICAI / Council / QRB`, `DD / BoD / DC / AA`],
+        provision: `Deemed guilty if he does not supply the information called for, or does not comply with the requirements asked for, by the Institute, Council or any of its Committees, Director (Discipline), Board of Discipline, Disciplinary Committee, Quality Review Board, or the Appellate Authority.`,
+        exceptions: `Various standing and non-standing committees constituted u/s 17 of the CA Act, 1949 may issue directions; non-compliance or withholding requested information is automatic misconduct.`,
+        trap: `Do not confuse with S1·P3·C3 (false info in tenders/write-ups) or S2·P2·C3 (submitting false particulars in SAF to ICAI authorities). C2 is failing/refusing to supply or comply.`,
+        links: [`S1-P3-C3`, `S2-P2-C3`]
+      },
+      {
+        id: `S1-P3-C3`, schedule: 1, part: 3, clause: 3, code: `S1 · P3 · C3`, partId: `S1-P3`, scope: `All Members`,
+        title: `Giving False Information in Tenders, Write-ups, or Inviting CA Work`,
+        trigger: `"General C3 = False Info in Tenders / Write-ups / Inviting CA Work".`,
+        keywords: [`Inviting CA work`, `Tenders / Enquiries`, `False info in C6/C7`],
+        provision: `Deemed guilty if while inviting professional work from another Chartered Accountant or while responding to tenders or enquiries or while advertising through a write-up or anything as provided for in Clauses (6) and (7) of Part I of this Schedule, he gives information knowing it to be false.`,
+        exceptions: `Knowledge of falsity at the time of submission is key.`,
+        trap: `Exaggerating firm experience, partner count, or past turnover in a tender bid or permitted write-up triggers S1·P3·C3 (whereas submitting false particulars in a statutory ICAI return/form triggers S2·P2·C3).`,
+        links: [`S1-P1-C6`, `S1-P1-C7`, `S1-P3-C2`, `S2-P2-C3`]
+      },
+
+      // FIRST SCHEDULE — PART IV (1-2)
+      {
+        id: `S1-P4-C1`, schedule: 1, part: 4, clause: 1, code: `S1 · P4 · C1`, partId: `S1-P4`, scope: `Other Misconduct`,
+        title: `Court Conviction Punishable with Imprisonment up to 6 Months`,
+        trigger: `"Other C1 = Jail ≤ 6 Months" — Civil or criminal court offence ≤ 6m.`,
+        keywords: [`Court conviction`, `Up to 6 months`, `Personal or Prof.`],
+        provision: `A member of the Institute, whether in practice or not, is deemed guilty of other misconduct if he is held guilty by any civil or criminal court for an offence which is punishable with imprisonment for a term not exceeding six months.`,
+        exceptions: `Look at the statutory punishment ceiling ("not exceeding 6 months") — if the offence is punishable with imprisonment EXCEEDING 6 months, it shifts to Second Schedule Part III Clause 1.`,
+        trap: `Remember the boundary: ≤ 6 months = First Schedule Part IV Clause 1; > 6 months = Second Schedule Part III Clause 1.`,
+        links: [`S2-P3-C1`, `S1-P4-C2`]
+      },
+      {
+        id: `S1-P4-C2`, schedule: 1, part: 4, clause: 2, code: `S1 · P4 · C2`, partId: `S1-P4`, scope: `Other Misconduct`,
+        title: `Bringing Disrepute to the Profession or Institute`,
+        trigger: `"Other C2 = Disrepute" — Dishonoured cheque, personal work to articles, unethical advice.`,
+        keywords: [`Brings disrepute`, `Personal affairs`, `Council opinion`],
+        provision: `Deemed guilty of other misconduct if, in the opinion of the Council, he brings disrepute to the profession or the Institute as a result of his action whether or not related to his professional work.`,
+        exceptions: `No fixed list — judged by Council opinion; covers non-professional personal acts as well as unethical conduct surrounding professional work.`,
+        trap: `Classic exam cases: (1) Cheque dishonoured due to insufficient funds u/s 138 NI Act, (2) Engaging article assistant for Central Council election campaigning, (3) Offering to file Bank Manager's IT return free as quid pro quo for a Rs. 25 lakh loan, (4) Advising MD to inflate sales with "orders under negotiation" (Guilty under S2·P1·C7 & S1·P4·C2).`,
+        links: [`S1-P4-C1`, `S2-P1-C7`]
+      },
+
+      // SECOND SCHEDULE — PART I (1-10)
+      {
+        id: `S2-P1-C1`, schedule: 2, part: 1, clause: 1, code: `S2 · P1 · C1`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Disclosing Confidential Client Information`,
+        trigger: `"1 = Confidentiality (Secret #1)" — Never disclose without Client Consent or Law.`,
+        keywords: [`Confidentiality`, `Client consent`, `Required by law`],
+        provision: `A Chartered Accountant in practice is deemed guilty of professional misconduct if he discloses information acquired in the course of his professional engagement to any person other than his client so engaging him, without the consent of his client or otherwise than as required by any law for the time being in force.`,
+        exceptions: `Permitted ONLY when: (1) explicit consent of the client is obtained, OR (2) disclosure is compelled by any law for the time being in force (e.g., statutory fraud reporting u/s 143(12), court summons).`,
+        trap: `Exam case: During current tax representation, CA discovers documents showing tax fraud by the businessman in past years for which the CA did NOT represent him. CA is NOT liable to disclose to tax authorities (should advise client to disclose; may continue or withdraw). Also no duty to share audit working papers with outside agencies unless legally required.`,
+        links: [`S2-P2-C2`, `S2-P1-C5`]
+      },
+      {
+        id: `S2-P1-C2`, schedule: 2, part: 1, clause: 2, code: `S2 · P1 · C2`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Certifying Report on Examination of Financial Statements Without Examination`,
+        trigger: `"2 = Report Though Examine (EOFS)" — Must be examined by Self, Partner, Employee, or Another CAip.`,
+        keywords: [`Certifies / submits`, `EOFS`, `4 Permitted examiners`],
+        provision: `Deemed guilty if he certifies or submits in his name, or in the name of his firm, a report of an examination of financial statements unless the examination of such statements and the related records has been made by him or by a partner or an employee in his firm or by another Chartered Accountant in practice.`,
+        exceptions: `Examination may be conducted by: (1) Himself, (2) His partner, (3) An employee in his firm, OR (4) Another Chartered Accountant in practice (e.g., branch auditor).`,
+        trap: `Signing or certifying financial statements or stock/valuation examination reports solely on management representations or unverified client schedules without examination by the 4 permitted persons — Guilty.`,
+        links: [`S1-P1-C1`, `S1-P1-C12`, `S2-P1-C7`]
+      },
+      {
+        id: `S2-P1-C3`, schedule: 2, part: 1, clause: 3, code: `S2 · P1 · C3`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Vouching for the Accuracy of Future Earnings Forecast`,
+        trigger: `"3 = Forecast Accuracy" — Can compile/review projections, NEVER vouch for accuracy.`,
+        keywords: [`Estimate of earnings`, `Future transactions`, `Vouch accuracy`],
+        provision: `Deemed guilty if he permits his name or the name of his firm to be used in connection with an estimate of earnings contingent upon future transactions in a manner which may lead to the belief that he vouches for the accuracy of the forecast.`,
+        exceptions: `Permitted (aligned with SAE 3400) to prepare or report on prospective financial information/projections IF the CA clearly states: (1) sources of information, (2) basis of forecasts, (3) major assumptions made, and (4) explicitly disclaims that he does NOT vouch for the accuracy of the forecast.`,
+        trap: `Signing a projected profit statement for a bank loan without explicit disclaimer on assumptions and non-vouching of accuracy violates S2·P1·C3.`,
+        links: [`S2-P1-C2`, `S2-P1-C7`]
+      },
+      {
+        id: `S2-P1-C4`, schedule: 2, part: 1, clause: 4, code: `S2 · P1 · C4`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Expressing Opinion Where Member/Firm/Partner Has Substantial Interest`,
+        trigger: `"4 = Substantial Interest" — Financial stake, employee, or partner-director compromises attest.`,
+        keywords: [`Opinion on FS`, `Substantial interest`, `Partner / Firm`],
+        provision: `Deemed guilty if he expresses his opinion on financial statements of any business or any enterprise in which he, his firm, or a partner in his firm has a substantial interest.`,
+        exceptions: `Covers all attest functions (audit reports, certificates, FS opinions). "Substantial interest" extends beyond monetary shareholding to roles such as the CA or his partner being an employee or director of the enterprise.`,
+        trap: `If Mr. B (partner of Mr. C) is an officer/director of a company, Mr. C cannot act as statutory auditor (disqualified u/s 141(3)(c) & must vacate u/s 141(4)); expressing opinion triggers S2·P1·C4 (and Mr. B faces S1·P1·C11 if MD/WTD).`,
+        links: [`S1-P1-C9`, `S1-P1-C11`, `S2-P2-C5`]
+      },
+      {
+        id: `S2-P1-C5`, schedule: 2, part: 1, clause: 5, code: `S2 · P1 · C5`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Failing to Disclose a Known Material Fact Missing from FS`,
+        trigger: `"5 = Material Fact Missing" — Known omission in FS not reported by CA.`,
+        keywords: [`Material fact`, `Not disclosed in FS`, `Professional capacity`],
+        provision: `Deemed guilty if he fails to disclose a material fact known to him which is not disclosed in a financial statement, but disclosure of which is necessary in making such financial statement where he is concerned with that financial statement in a professional capacity.`,
+        exceptions: `Applies when the CA acts in a professional capacity concerning that FS (e.g., auditor). Note contrast with non-audit representation: submitting data provided by client as authorized representative before tax authorities without certification may fall outside (check factual role carefully).`,
+        trap: `Auditee omits a material pending litigation from Notes to Accounts; auditor knows of it and still stays silent in the audit report — Guilty under S2·P1·C5.`,
+        links: [`S2-P1-C6`, `S2-P1-C7`, `S2-P1-C8`]
+      },
+      {
+        id: `S2-P1-C6`, schedule: 2, part: 1, clause: 6, code: `S2 · P1 · C6`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Failing to Report a Known Material Misstatement in FS`,
+        trigger: `"6 = Misstatement Known" — Misstatement appears in FS and CA stays silent.`,
+        keywords: [`Material misstatement`, `Appears in FS`, `Failure to report`],
+        provision: `Deemed guilty if he fails to report a material misstatement known to him to appear in a financial statement with which he is concerned in a professional capacity.`,
+        exceptions: `C5 covers an omitted fact (disclosure missing); C6 covers an affirmative false/misstated figure appearing in the FS. Both require knowledge and professional capacity.`,
+        trap: `Compiling and signing two different Balance Sheets (one for bank, another inflating assets by 20% for a term-lending institution, neither matching books) — Guilty under C5/C6/C7! Conversely, merely submitting client-supplied statements as an authorized tax representative without audit/certification was held Not Guilty under C5/C6 in the source case.`,
+        links: [`S2-P1-C5`, `S2-P1-C7`]
+      },
+      {
+        id: `S2-P1-C7`, schedule: 2, part: 1, clause: 7, code: `S2 · P1 · C7`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Lack of Due Diligence or Gross Negligence`,
+        trigger: `"7 = Due Diligence (7-12)" — Gross negligence or delay in professional duties.`,
+        keywords: [`Due diligence`, `Gross negligence`, `CAip duty`],
+        provision: `Deemed guilty if he does not exercise due diligence, or is grossly negligent in the conduct of his professional duties.`,
+        exceptions: `Applies to a CA in practice. When a CA in service/employee fails to exercise due diligence, Council Guidelines Chapter 2 applies instead of S2·P1·C7.`,
+        trap: `Failing to complete audit work and submit the audit report within due time (Mr. D case), or advising MD to include "orders under negotiation" in sales and issuing a clean report without verification (Mr. Yuvi case — Guilty under S2·P1·C7 & S1·P4·C2).`,
+        links: [`S2-P1-C8`, `S2-P1-C9`, `S1-P4-C2`]
+      },
+      {
+        id: `S2-P1-C8`, schedule: 2, part: 1, clause: 8, code: `S2 · P1 · C8`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Failing to Obtain Sufficient Information for Expressing Opinion`,
+        trigger: `"8 = Insufficient Info (No SAAE)" — Issuing opinion without sufficient audit evidence.`,
+        keywords: [`Sufficient info`, `Negate opinion`, `SA 500 / 705`],
+        provision: `Deemed guilty if he fails to obtain sufficient information which is necessary for expression of an opinion or its exceptions are sufficiently material to negate the expression of an opinion.`,
+        exceptions: `Aligned with SA 500 & SA 705: if sufficient appropriate audit evidence cannot be obtained, the auditor must qualify or disclaim opinion rather than issue an unsupported clean opinion.`,
+        trap: `Issuing an unmodified report despite pervasive scope limitations or missing core records triggers both C7 and C8.`,
+        links: [`S2-P1-C7`, `S2-P1-C9`]
+      },
+      {
+        id: `S2-P1-C9`, schedule: 2, part: 1, clause: 9, code: `S2 · P1 · C9`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Failing to Invite Attention to Material Departure from Auditing Procedure`,
+        trigger: `"9 = Audit Departure" — Ignoring SAs / generally accepted audit procedures.`,
+        keywords: [`Material departure`, `Accepted procedure`, `Standards on Auditing`],
+        provision: `Deemed guilty if he fails to invite attention to any material departure from the generally accepted procedure of audit applicable to the circumstances.`,
+        exceptions: `Where mandatory Standards on Auditing (SAs) or statutory audit procedures are materially departed from without proper justification and disclosure in the report.`,
+        trap: `Closely paired with C7 (Gross Negligence) and C8 (Insufficient Info) when an auditor skips essential SA procedures like physical inventory or bank confirmations without disclosure.`,
+        links: [`S2-P1-C7`, `S2-P1-C8`]
+      },
+      {
+        id: `S2-P1-C10`, schedule: 2, part: 1, clause: 10, code: `S2 · P1 · C10`, partId: `S2-P1`, scope: `CA in Practice`,
+        title: `Failing to Keep Client Moneys in a Separate Bank Account`,
+        trigger: `"10 = Separate Bank A/c" — Client funds (other than fees/expense advance) segregated.`,
+        keywords: [`Client moneys`, `Separate bank A/c`, `Reasonable time`],
+        provision: `Deemed guilty if he fails to keep moneys of his client other than fees or remuneration or money meant to be expended in a separate banking account or to use such moneys for purposes for which they are intended within a reasonable time.`,
+        exceptions: `Does NOT apply to: (1) fees or remuneration received from client, OR (2) advance received against estimated expenses to be incurred while rendering services (e.g., CA N receiving Rs. 2 lakh advance against estimated Rs. 2.50 lakh travel visit expenses — Not Guilty).`,
+        trap: `Depositing client tax-payment funds or escrow money into the firm's general current account or delaying remittance beyond reasonable time violates C10; outright misappropriation violates S2·P2·C4.`,
+        links: [`S2-P2-C4`]
+      },
+
+      // SECOND SCHEDULE — PART II (1-5)
+      {
+        id: `S2-P2-C1`, schedule: 2, part: 2, clause: 1, code: `S2 · P2 · C1`, partId: `S2-P2`, scope: `All Members`,
+        title: `Contravening CA Act, Regulations, or Council Guidelines`,
+        trigger: `"P2-C1 = Catch-All Contravention" — Reg. 47, 48, 190A, 192 & Council Guidelines.`,
+        keywords: [`CA Act 1949`, `Regulations 47/48`, `Council Guidelines`],
+        provision: `A member of the Institute, whether in practice or not, is deemed guilty of professional misconduct if he contravenes any of the provisions of this Act or the regulations made thereunder or any guidelines issued by the Council.`,
+        exceptions: `Key Regulations tested: Reg. 47 (no premium or loan from articled clerk/relative in connection with articleship — loan from company where article has no direct interest is okay), Reg. 48 (stipend MUST be paid monthly; annual agreement even with interest is misconduct), Reg. 190A (other business), Reg. 192 (contingent fees), max 10 articles, 35–45 hrs/week. Key Guidelines: max 60 tax audits u/s 44AB, Corporate Form of Practice (Ch. 17), Books of account (Ch. 5), Unjustified removal (Ch. 8), Minimum fees (Ch. 9).`,
+        trap: `Almost any violation of First Schedule clauses or Council Guidelines (like signing via POA employee CA, paying stipend annually, exceeding 60 tax audits) also triggers S2·P2·C1.`,
+        links: [`S1-P1-C10`, `S1-P1-C11`, `S1-P1-C12`]
+      },
+      {
+        id: `S2-P2-C2`, schedule: 2, part: 2, clause: 2, code: `S2 · P2 · C2`, partId: `S2-P2`, scope: `All Members (Service)`,
+        title: `Disclosing Confidential Employer Information (Employee CA)`,
+        trigger: `"P2-C2 = Employee Confidentiality" — Parallel to S2·P1·C1 for employed CAs.`,
+        keywords: [`Employee CA`, `Confidential info`, `Employer permission / Law`],
+        provision: `Deemed guilty if, being an employee of any company, firm or person, he discloses confidential information acquired in the course of his employment except as and when required by any law for the time being in force or except as permitted by the employer.`,
+        exceptions: `Permitted ONLY when required by any law for the time being in force OR explicitly permitted by the employer.`,
+        trap: `Note the symmetry: S2·P1·C1 protects client secrets from a CA in practice; S2·P2·C2 protects employer secrets from a CA in service.`,
+        links: [`S2-P1-C1`]
+      },
+      {
+        id: `S2-P2-C3`, schedule: 2, part: 2, clause: 3, code: `S2 · P2 · C3`, partId: `S2-P2`, scope: `All Members`,
+        title: `Submitting Known False Particulars in SAF to ICAI Authorities`,
+        trigger: `"P2-C3 = False SAF to ICAI" — SAF = Statement, Info, Return, or Form.`,
+        keywords: [`SAF (Return/Form)`, `Known to be false`, `ICAI / QRB / DC / AA`],
+        provision: `Deemed guilty if he includes in any information, statement, return or form to be submitted to the Institute, Council or any of its Committees, Director (Discipline), Board of Discipline, Disciplinary Committee, Quality Review Board or the Appellate Authority any particulars knowing them to be false.`,
+        exceptions: `Requires knowing inclusion of false particulars in submissions to ICAI regulatory/disciplinary bodies.`,
+        trap: `Submitting false partner details or false COP/article registration particulars to ICAI (e.g., Mr. P & Mr. Q colluding on false return) violates S2·P2·C3 — heavier than S1·P3·C3 (falsehood in tenders/write-ups).`,
+        links: [`S1-P3-C2`, `S1-P3-C3`]
+      },
+      {
+        id: `S2-P2-C4`, schedule: 2, part: 2, clause: 4, code: `S2 · P2 · C4`, partId: `S2-P2`, scope: `All Members`,
+        title: `Defalcating or Embezzling Moneys Received in Professional Capacity`,
+        trigger: `"P2-C4 = 4-Fraud" — Stealing or embezzling money received in professional capacity.`,
+        keywords: [`Defalcates`, `Embezzles`, `Treated as Fraud`],
+        provision: `Deemed guilty if he defalcates or embezzles moneys received in his professional capacity.`,
+        exceptions: `Zero tolerance — treated directly as fraud and grave misconduct under the Second Schedule.`,
+        trap: `Distinguish from S2·P1·C10: failing to put client money in a separate bank account is C10; misappropriating/stealing that money is C4.`,
+        links: [`S2-P1-C10`]
+      },
+      {
+        id: `S2-P2-C5`, schedule: 2, part: 2, clause: 5, code: `S2 · P2 · C5`, partId: `S2-P2`, scope: `All Members`,
+        title: `Acting as Company Auditor in Contravention of Companies Act, 2013`,
+        trigger: `"P2-C5 = Post-Appointment Companies Act Violation" — Conducting audit unlawfully.`,
+        keywords: [`Post-appointment`, `Companies Act 2013`, `Sec. 143 / 144`],
+        provision: `Deemed guilty if he acts as an auditor of the company in contravention of the provisions of the Companies Act, 2013.`,
+        exceptions: `Upholds sanctity of statutory obligations while acting as auditor (e.g., not rendering prohibited non-audit services u/s 144 like bookkeeping after appointment, fulfilling mandatory audit procedures and fraud reporting u/s 143).`,
+        trap: `Exam distinction: Failing to check Sec. 139–141 BEFORE accepting = S1·P1·C9. Failing to comply with Companies Act duties AFTER becoming auditor = S2·P2·C5.`,
+        links: [`S1-P1-C9`, `S2-P1-C4`]
+      },
+
+      // SECOND SCHEDULE — PART III (1)
+      {
+        id: `S2-P3-C1`, schedule: 2, part: 3, clause: 1, code: `S2 · P3 · C1`, partId: `S2-P3`, scope: `Other Misconduct`,
+        title: `Court Conviction Punishable with Imprisonment Exceeding 6 Months`,
+        trigger: `"S2-P3-C1 = Jail > 6 Months" — Gravity escalates to Second Schedule.`,
+        keywords: [`Court conviction`, `Exceeding 6 months`, `Other misconduct`],
+        provision: `A member of the Institute, whether in practice or not, is deemed guilty of other misconduct if he is guilty by any civil or criminal court for an offence which is punishable with imprisonment for a term exceeding six months.`,
+        exceptions: `Sole clause in Part III of the Second Schedule. Contrasts directly with S1·P4·C1 (imprisonment not exceeding 6 months).`,
+        trap: `Check the exact statutory wording in exam questions: "punishable with imprisonment exceeding 6 months" triggers Second Schedule Part III Clause 1 regardless of whether the act was personal or professional.`,
+        links: [`S1-P4-C1`, `S1-P4-C2`]
+      }
+    ];
+</script><script>
+"use strict";
+const $=id=>document.getElementById(id), key="ca-hub-ethics-rapid-v1";
+let state={ratings:{},last:null};try{const parsed=JSON.parse(localStorage.getItem(key));if(parsed&&parsed.ratings&&typeof parsed.ratings==="object")state=parsed}catch(e){}
+const persist=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch(e){$("total").title="Local storage unavailable"}};
+const groups=[["S1-P1","S1 P1 · Practice"],["S1-P2","S1 P2 · Service"],["S1-P3","S1 P3 · General"],["S1-P4","S1 P4 · Other"],["S2-P1","S2 P1 · Practice"],["S2-P2","S2 P2 · General"],["S2-P3","S2 P3 · Other"]];
+for(const [id,label] of groups){const o=document.createElement("option");o.value=id;o.textContent=label;$("scope").append(o)}
+let deck=[],idx=0,revealed=false,mode="cards";
+function el(tag,txt,cls){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n}
+function block(label,txt,cls=""){const n=el("div",null,"block "+cls);n.append(el("strong",label),el("div",txt));return n}
+function rating(c){return state.ratings[c.id]||"new"}
+function match(c){const scope=$("scope").value,st=$("status").value,q=$("search").value.toLowerCase().trim();return (scope==="all"||scope==="S"+c.schedule||scope===c.partId)&&(st==="all"||(st==="new"?rating(c)!=="known":rating(c)===st))&&(!q||[c.id,c.code,c.title,c.provision,c.exceptions,c.trigger,...c.keywords].join(" ").toLowerCase().includes(q))}
+function rebuild(preferred){deck=CLAUSES_DATA.filter(match);idx=Math.max(0,deck.findIndex(c=>c.id===preferred));revealed=false;render()}
+function content(c){const f=document.createDocumentFragment();f.append(el("div",c.code,"code"),el("h2",c.title),block("Memory trigger",c.trigger),block("Provision",c.provision),block("Key words",c.keywords.join(" · ")),block("Exceptions / permissions",c.exceptions),block("Exam trap",c.trap,"trap"));return f}
+function render(){const c=deck[idx];const count=CLAUSES_DATA.filter(x=>rating(x)==="known").length;const reviews=CLAUSES_DATA.filter(x=>rating(x)==="review").length;$("total").textContent=count+" / 35 mastered";$("reviewCount").textContent=reviews+" need review";$("fill").style.width=(count/35*100)+"%";$("progressbar").setAttribute("aria-valuenow",count);$("partSummary").replaceChildren(...groups.map(([id,label])=>el("span",label+" "+CLAUSES_DATA.filter(x=>x.partId===id&&rating(x)==="known").length+"/"+CLAUSES_DATA.filter(x=>x.partId===id).length,"tag")));
+$("map").replaceChildren(...CLAUSES_DATA.map(x=>{let b=el("button",(rating(x)==="known"?"✓ ":rating(x)==="review"?"↻ ":"○ ")+x.id,rating(x)+(c?.id===x.id?" current":""));b.title=x.title;b.onclick=()=>jump(x.id);return b}));
+$("cardView").hidden=mode!=="cards";$("sheet").hidden=mode!=="sheet";$("cardsBtn").setAttribute("aria-pressed",mode==="cards");$("sheetBtn").setAttribute("aria-pressed",mode==="sheet");
+$("position").textContent=c?"Card "+(idx+1)+" / "+deck.length:"No matching cards";$("cardStatus").textContent=c?({"new":"Unrated","known":"Mastered","review":"Needs review"}[rating(c)]):"";const face=$("face");face.replaceChildren();face.classList.toggle("answer",revealed&&!!c);face.setAttribute("aria-label",revealed?"Hide answer":"Reveal answer");$("flip").textContent=revealed?"Hide answer":"Reveal";for(const id of ["prev","next","flip","again","known","clear"])$(id).disabled=!c;if(c){if(revealed)face.append(content(c));else if($("direction").value==="rule")face.append(el("p",c.provision),el("small","Recall the exact schedule, part and clause","muted"));else face.append(el("div",c.code,"code"),el("p",c.scope),el("small","Recall the provision and exceptions, then tap to reveal","muted"));if(mode==="cards"){state.last=c.id;persist()}}else face.append(el("h2","No matching clauses"),el("p","Change your filter or search."));
+if(mode==="sheet"){$("sheet").replaceChildren(...deck.map(x=>{const a=el("article");a.append(content(x));const b=el("button","Practise this clause");b.onclick=()=>jump(x.id);a.append(b);return a}));if(!deck.length)$("sheet").append(el("p","No matching clauses."))}}
+function jump(id){$("scope").value="all";$("status").value="all";$("search").value="";mode="cards";rebuild(id);$("cardView").scrollIntoView({block:"start",behavior:"smooth"})}
+function move(n){if(!deck.length)return;idx=(idx+n+deck.length)%deck.length;revealed=false;render()}
+function flip(){if(deck.length){revealed=!revealed;render()}}
+function rate(value){const c=deck[idx];if(!c)return;if(value==="new")delete state.ratings[c.id];else state.ratings[c.id]=value;const next=deck[(idx+1)%deck.length]?.id;persist();rebuild(next)}
+for(const id of ["scope","status","search"])$(id).addEventListener(id==="search"?"input":"change",()=>rebuild(deck[idx]?.id));$("direction").onchange=()=>{revealed=false;render()};$("cardsBtn").onclick=()=>{mode="cards";render()};$("sheetBtn").onclick=()=>{mode="sheet";render()};$("shuffle").onclick=()=>{for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}idx=0;revealed=false;render()};$("resume").onclick=()=>jump(state.last||CLAUSES_DATA[0].id);$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);$("face").onclick=flip;$("flip").onclick=flip;$("again").onclick=()=>rate("review");$("known").onclick=()=>rate("known");$("clear").onclick=()=>rate("new");$("reset").onclick=()=>{if(confirm("Reset rapid memory card progress?")){state={ratings:{},last:null};persist();jump(CLAUSES_DATA[0].id)}};
+document.addEventListener("keydown",e=>{if(mode!=="cards"||/INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==="Space"||(e.code==="Enter"&&e.target===$("face"))){e.preventDefault();flip()}else if(e.code==="ArrowRight")move(1);else if(e.code==="ArrowLeft")move(-1)});
+const matrix=[["Practising CA","Y","Y","Y"],["CA in service (ICAI member)","Y","Y","N"],["CS / CMA / Actuary / BE / BTech / BArch","Y","Y","C"],["LLB / Advocate","Y","Y","C"],["Recognised MBA","Y","Y","M"],["Unrecognised MBA only","N","N","N"],["Ordinary non-CA / article trainee","N","N","N"],["Registered valuer alone","N","N","N"],["Recognised foreign accountancy body u/s 29(2)","Y","Y","C"]];
+const labels={Y:["✓ Yes","good"],N:["× No","bad"],C:["Conditional","warn"],M:["53B: No; ambiguity","warn"]};for(const [p,...vals] of matrix){const tr=el("tr");tr.append(el("td",p));for(const v of vals)tr.append(el("td",...labels[v]));$("comparison").append(tr)}
+rebuild(state.last);
+</script><script>window.PAGE_ID="professional-ethics-recall";</script><script src="./theme-switcher.js"></script></body></html>
